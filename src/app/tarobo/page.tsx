@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 
+const reservationFormUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLScXdpANbQJ45To8J8ERh3Kih2fSwkp9AJq8Y3rOq94RKIScbA/viewform";
+
 export const metadata = buildMetadata({
   title: "天狗の山のひみつ｜太郎坊さん、三夜の謎とき",
   description:
@@ -63,8 +66,8 @@ export default function TaroboPage() {
               <span className="border border-ai/25 bg-white/70 px-4 py-2">参加無料</span>
               <span className="border border-ai/25 bg-white/70 px-4 py-2">お子さまと一緒に</span>
             </div>
-            <a href="#reserve" className="mt-10 inline-flex min-h-12 w-fit items-center bg-ai px-7 py-3 font-bold text-white transition-colors hover:bg-sumi-dark">
-              参加方法を見る <span aria-hidden="true" className="ml-3">↓</span>
+            <a href={reservationFormUrl} className="mt-10 inline-flex min-h-12 w-fit items-center bg-ai px-7 py-3 font-bold text-white transition-colors hover:bg-sumi-dark">
+              参加予約フォームを開く <span aria-hidden="true" className="ml-3">→</span>
             </a>
           </div>
         </div>
@@ -109,12 +112,12 @@ export default function TaroboPage() {
               <dt className="font-bold text-gold">日時</dt><dd>各回17:30〜19:30（開場17:00）</dd>
               <dt className="font-bold text-gold">会場</dt><dd>太郎坊会館</dd>
               <dt className="font-bold text-gold">参加費</dt><dd>無料</dd>
-              <dt className="font-bold text-gold">申込</dt><dd>予約優先・当日受付可</dd>
+              <dt className="font-bold text-gold">申込</dt><dd>予約フォームから受付・当日受付可</dd>
             </dl>
-            <a href="tel:08032040317" className="mt-8 inline-flex min-h-12 w-full items-center justify-center bg-gold px-5 py-3 text-center font-bold text-sumi-dark transition-colors hover:bg-kinari">
-              電話で予約する　080-3204-0317
+            <a href={reservationFormUrl} className="mt-8 inline-flex min-h-12 w-full items-center justify-center bg-gold px-5 py-3 text-center font-bold text-sumi-dark transition-colors hover:bg-kinari">
+              参加予約フォームを開く
             </a>
-            <p className="mt-4 text-center text-xs leading-6 text-kinari/70">お問い合わせ・予約先：太郎坊八日市実行委員会</p>
+            <p className="mt-4 text-center text-xs leading-6 text-kinari/70">お名前・メールアドレス・参加希望日・人数を入力してください。</p>
           </div>
         </div>
       </section>
