@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/profile",
     "/publication",
     "/activities",
+    "/tarobo",
     "/contact",
   ];
 
