@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getUpcomingSalons } from "@/content/site";
 import SectionHeading from "./SectionHeading";
+import { formatSessionDate, getUpcomingRealSessions } from "@/lib/salon-schedule";
 
 export default function UpcomingSalonGrid() {
   const { online, real } = getUpcomingSalons();
@@ -14,6 +15,7 @@ export default function UpcomingSalonGrid() {
           title="次の一歩を、選ぶ。"
           lead="途中からでも大丈夫です。今の関心と、参加しやすい方法で選んでください。"
         />
+        <p className="mt-6 text-sm leading-7 text-sumi/75">2026/09/30（水）の講座は終了しました。ご参加ありがとうございました。<Link href="/real#recap" className="ml-2 underline underline-offset-4">開催後のご案内を見る →</Link></p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {salons.map((salon) => (
             <article
@@ -32,12 +34,22 @@ export default function UpcomingSalonGrid() {
                 {salon.date}
               </p>
               <h3 className="mt-3 text-xl font-bold leading-8">{salon.title}</h3>
+              {salon.venue && (
+                <p className="mt-2 text-sm font-bold text-sumi/75">会場：{salon.venue}</p>
+              )}
               {salon.theme && (
                 <p className="mt-2 font-serif text-base font-bold leading-7 text-sumi-dark">
                   {salon.theme}
                 </p>
               )}
               <p className="mt-4 text-sm leading-7 text-sumi/70">{salon.note}</p>
+              {salon.format === "リアル" && (
+                <div className="mt-5 border-t border-sumi/15 pt-4 text-sm leading-7">
+                  <p className="font-bold">今後の予定｜各18:30〜</p>
+                  <ul>{getUpcomingRealSessions().map(session => <li key={session.isoDate}>{formatSessionDate(session.isoDate)}｜会場：{session.venue ?? "調整中（近日公開）"}</li>)}</ul>
+                  <Link href="/real#schedule" className="mt-2 inline-block font-bold text-kokihi underline underline-offset-4">リアル講座の詳細を見る →</Link>
+                </div>
+              )}
               {salon.cta.external ? (
                 <a
                   href={salon.cta.href}

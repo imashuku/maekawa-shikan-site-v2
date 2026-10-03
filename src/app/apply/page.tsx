@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { siteConfig } from "@/content/site";
+import { getUpcomingRealSalon, realLineRegistrationUrl, siteConfig } from "@/content/site";
 import { getOpenRealEvent } from "@/lib/real-events";
+import { getNextRealSession } from "@/lib/salon-schedule";
 import ApplicationForm from "./ApplicationForm";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,11 @@ export default async function ApplyPage() {
     return <ApplicationForm event={event} />;
   }
 
+  const nextSession = getUpcomingRealSalon();
+  const scheduled = getNextRealSession();
+  const lineRegistration = scheduled?.registrationViaLine === true;
+  const lineUrl = lineRegistration ? realLineRegistrationUrl(scheduled.isoDate) : nextSession.cta.href;
+
   return (
     <section className="min-h-[70vh] py-20">
       <div className="mx-auto max-w-2xl px-5 text-center">
@@ -22,19 +28,20 @@ export default async function ApplyPage() {
           REAL SALON
         </p>
         <h1 className="mt-5 text-balance text-3xl font-bold md:text-5xl">
-          Web受付を準備中です
+          {lineRegistration ? "LINEで参加を申し込む" : "Web受付を準備中です"}
         </h1>
         <p className="mt-6 leading-8 text-sumi/70">
-          次回日程はリアルサロンページでご確認いただけます。お申込み・お問い合わせは公式LINEから承ります。
+          {nextSession.date} {nextSession.time}｜{nextSession.venue}。{nextSession.note}
         </p>
+        <p className="mt-3 text-sm leading-7">LINEが開かない方は<a className="underline" href={siteConfig.urls.line}>公式LINE</a>から「{nextSession.date} {lineRegistration ? "参加します" : "参加希望"}」とお送りください。{lineRegistration ? "懇親会も希望する方は「懇親会希望」と添えてください。" : "参加希望の連絡だけで申込確定にはなりません。"}</p>
         <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
           <a
-            href={siteConfig.urls.line}
+            href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[#057538] px-7 py-4 font-bold text-white"
           >
-            公式LINEを開く
+            {lineRegistration ? "LINEで参加を申し込む" : "参加希望をLINEで伝える"}
           </a>
           <Link
             href="/real"

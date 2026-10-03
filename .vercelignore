@@ -1,0 +1,14 @@
+.env*
+.git
+.next
+node_modules
+*.tsbuildinfo
+.DS_Store
+coverage
+docs
+documents
+*.md
+*.docx
+*.py
+bobs-photo.jpeg
+murasaki-no-organic.jpeg

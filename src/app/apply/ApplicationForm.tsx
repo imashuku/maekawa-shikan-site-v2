@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { siteConfig } from "@/content/site";
 import type { PublicRealEvent } from "@/lib/real-events";
+import { getRegistrationState } from "@/lib/event-policy";
 
 type SubmissionResult = {
   success: boolean;
@@ -112,6 +113,35 @@ export default function ApplicationForm({
   const canSubmit = Boolean(
     name.trim() && isNew !== null && (!isNew || furigana.trim()) && !submitting,
   );
+  const registrationState = getRegistrationState(event.event_date);
+
+  if (registrationState === "full") {
+    return (
+      <section className="min-h-[70vh] py-20">
+        <div className="mx-auto max-w-2xl px-5">
+          <div className="border-t-4 border-kokihi bg-paper p-7 text-center">
+            <p className="text-xs font-bold tracking-[0.24em] text-kokihi">
+              REAL SALON APPLICATION
+            </p>
+            <h1 className="mt-5 text-3xl font-bold md:text-5xl">定員に達しました</h1>
+            <p className="mt-6 font-serif text-xl font-bold">{event.name}</p>
+            <p className="mt-2 text-sumi/65">
+              {formatDate(event.event_date)} 18:30–｜{event.venue}
+            </p>
+            <p className="mt-6 border-t border-sumi/15 pt-5 leading-7 text-sumi/75">
+              お申込みが定員に達したため、受付を終了しました。たくさんのお申込みをありがとうございます。
+            </p>
+            <Link
+              href="/"
+              className="mt-8 inline-flex border border-sumi px-7 py-4 font-bold"
+            >
+              トップへ戻る
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-16 md:py-24">

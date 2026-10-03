@@ -15,8 +15,8 @@ export default function Home() {
     <>
       <HeroSalonChooser />
       <TaroboFeature />
-      <FreeExperience />
       <UpcomingSalonGrid />
+      <FreeExperience />
       <ProfileTeaser />
       <StoryHighlights />
       <PublicationRoad />

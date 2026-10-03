@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/metadata";
 export const metadata = buildMetadata({
   title: "オンラインサロン｜近江にみちびかれて",
   description:
-    "全国から参加できる前川史観のオンライン歴史ラウンジ。開催途中から参加でき、全回のアーカイブを視聴できます。",
+    "全国から参加できるオンライン歴史ラウンジ。全10回パスは全回、単発は参加回のアーカイブを視聴できます。",
   path: "/online",
 });
 
@@ -36,10 +36,11 @@ export default function OnlineSalonPage() {
             近江を入口に、日本史を読み直す全10回。年号を覚える講座ではなく、
             自分自身と、今を暮らす土地を見つめ直す知的な対話の時間です。
           </p>
+          <p className="mt-5 max-w-3xl leading-8 text-ai">近江の歴史を基礎からたどりたい方、土地に残る伝承をもう少し深く聞きたい方へ。太郎坊の無料講座や、会場で問いを交わすリアル講座へもつながります。</p>
           <div className="mt-10 grid gap-px border border-sumi/15 bg-sumi/15 sm:grid-cols-3">
             {[
               ["参加", "開催途中からいつでも"],
-              ["視聴", "全回アーカイブ対応"],
+              ["視聴", "パスは全回／単発は参加回"],
               ["形式", "Zoom／毎月第2木曜"],
             ].map(([label, value]) => (
               <div key={label} className="bg-white p-6">
@@ -152,7 +153,7 @@ export default function OnlineSalonPage() {
             いまから、第1回へ戻れます。
           </h2>
           <p className="mx-auto mt-6 max-w-2xl leading-8 text-sumi/70">
-            全10回パスはアーカイブ見放題。まず一回だけ試すこともできます。
+            全10回パスは全回のアーカイブ見放題。単発参加は参加した回のアーカイブをご覧いただけます。
           </p>
           <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
             <a
@@ -173,10 +174,10 @@ export default function OnlineSalonPage() {
             </a>
           </div>
           <Link
-            href="/real"
+            href="/tarobo"
             className="mt-8 inline-flex border-b border-sumi/40 pb-1 text-sm"
           >
-            リアルサロンも見る →
+            次は身近な山で体験する｜太郎坊の無料講座 →
           </Link>
         </div>
       </section>

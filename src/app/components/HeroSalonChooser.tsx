@@ -25,10 +25,17 @@ export default function HeroSalonChooser() {
           <span className="text-kokihi">近江から光を。</span>
         </h1>
         <p className="mt-5 max-w-3xl text-sm leading-7 text-sumi/80 md:mt-7 md:text-lg md:leading-8">
-          前川真司が提唱する歴史の見取り図「前川史観」を、
-          プロジェクト「それはまことですか？」で共に読み解きます。
-          オンラインとリアル、二つの入口からいつでも参加できます。
+          近江の歴史を語る前川真司と、身近な山や土地に残る物語をたどる
+          「それはまことですか？」。歴史に詳しくなくても、
+          「なぜだろう」という関心から参加できます。
         </p>
+        <div className="mt-7 flex flex-col items-start gap-3">
+          <Link href="/tarobo" className="inline-flex min-h-12 items-center bg-ai px-6 py-4 font-bold text-white hover:bg-sumi-dark">
+            初めての方へ｜太郎坊の無料講座 →
+          </Link>
+          <p className="text-sm leading-7 text-sumi/75">第一夜 2026/10/18（日）17:30〜19:30｜太郎坊会館</p>
+          <Link href="/real#schedule" className="py-2 font-bold text-kokihi underline underline-offset-4">もう一度参加したい方へ｜リアル講座の日程</Link>
+        </div>
 
         <div
           id="salons"

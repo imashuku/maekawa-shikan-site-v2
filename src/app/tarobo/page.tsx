@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
+import { getUpcomingRealSalon, siteConfig } from "@/content/site";
+import ShareInvitation from "@/app/components/ShareInvitation";
+
+export const revalidate = 300;
 
 const reservationFormUrl =
   "https://docs.google.com/forms/d/e/1FAIpQLScXdpANbQJ45To8J8ERh3Kih2fSwkp9AJq8Y3rOq94RKIScbA/viewform";
@@ -37,6 +41,7 @@ const nights = [
 ] as const;
 
 export default function TaroboPage() {
+  const nextReal = getUpcomingRealSalon();
   return (
     <>
       <section className="bg-[#e9f0f2]">
@@ -52,20 +57,21 @@ export default function TaroboPage() {
             />
           </div>
           <div className="flex flex-col justify-center px-5 py-12 md:px-12 md:py-20 lg:order-1">
-            <p className="text-xs font-bold tracking-[0.22em] text-ai">前川史観のスピンアウト企画</p>
+            <p className="text-xs font-bold tracking-[0.22em] text-ai">それはまことですか？｜初めての方へ</p>
             <h1 className="mt-5 font-serif text-4xl font-bold leading-tight text-sumi-dark md:text-6xl">
               天狗の山のひみつ
             </h1>
             <p className="mt-4 font-serif text-xl font-bold text-ai md:text-2xl">太郎坊さん、三夜の謎とき</p>
             <p className="mt-8 max-w-xl text-base leading-8 text-sumi/80 md:text-lg">
               いつも見ている太郎坊の山を、前川真司の語りで見つめ直す三夜。
-              前川史観で近江の歴史を楽しんできた方も、初めての方も、太郎坊宮との新しい出会いにお越しください。
+              歴史に詳しくなくても大丈夫。初めての方も、ご家族やご友人と一緒に、身近な山の物語を聞いてみませんか。
             </p>
             <div className="mt-9 flex flex-wrap gap-3 text-sm font-bold">
               <span className="border border-ai/25 bg-white/70 px-4 py-2">全3回・どの回からでも参加可</span>
               <span className="border border-ai/25 bg-white/70 px-4 py-2">参加無料</span>
               <span className="border border-ai/25 bg-white/70 px-4 py-2">お子さまと一緒に</span>
             </div>
+            <p className="mt-6 text-base font-bold leading-8 text-ai">第一夜 2026/10/18（日）17:30〜19:30<br />太郎坊会館｜参加無料</p>
             <a href={reservationFormUrl} className="mt-10 inline-flex min-h-12 w-fit items-center bg-ai px-7 py-3 font-bold text-white transition-colors hover:bg-sumi-dark">
               参加予約フォームを開く <span aria-hidden="true" className="ml-3">→</span>
             </a>
@@ -119,6 +125,16 @@ export default function TaroboPage() {
             </a>
             <p className="mt-4 text-center text-xs leading-6 text-kinari/70">お名前・メールアドレス・参加希望日・人数を入力してください。</p>
           </div>
+        </div>
+      </section>
+      <ShareInvitation />
+      <section className="px-5 py-16">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-3xl font-bold">また聞きたくなったら、次は同じ場で。</h2>
+          <p className="mt-5 leading-8 text-sumi/75">太郎坊で初めて体験した方も、「近江の歴史を語る会」で前川真司と問いを交わしてみませんか。</p>
+          <p className="mt-4 font-bold leading-8">{nextReal.date} {nextReal.time}｜{nextReal.venue}</p>
+          <Link href="/real#schedule" className="mt-5 inline-flex min-h-12 items-center bg-kokihi px-6 py-3 font-bold text-white">次のリアル講座を見る →</Link>
+          <p className="mt-5 text-sm leading-7">次の案内や講座の感想は<a href={siteConfig.urls.line} className="font-bold text-ai underline underline-offset-4">公式LINE</a>へ。返信は運営に届きます。</p>
         </div>
       </section>
       <div className="mx-auto max-w-6xl px-5 py-8">

@@ -15,7 +15,7 @@ export default function TaroboFeature() {
           />
         </div>
         <div className="flex flex-col justify-center px-5 py-10 md:px-12 md:py-14">
-          <p className="text-xs font-bold tracking-[0.22em] text-ai">前川史観のスピンアウト企画</p>
+          <p className="text-xs font-bold tracking-[0.22em] text-ai">初めて体験する｜参加無料</p>
           <h2 id="tarobo-feature-title" className="mt-4 font-serif text-3xl font-bold leading-tight text-sumi-dark md:text-5xl">
             天狗の山のひみつ
           </h2>
@@ -23,10 +23,11 @@ export default function TaroboFeature() {
           <p className="mt-6 max-w-lg leading-8 text-sumi/80">
             前川真司と、いつも見ている太郎坊をもう一度見つめる三夜。
             山そのもの、山から見える歴史、そして山をつないできた人たちの話を、太郎坊会館で聞きます。
+            歴史に詳しくなくても大丈夫。ご家族・ご友人との参加も歓迎です。
           </p>
           <p className="mt-5 text-sm font-bold leading-7 text-ai">
             2026/10/18（日）・2026/11/08（日）・2026/11/28（土）<br />
-            各回17:30〜19:30｜参加無料
+            各回17:30〜19:30｜太郎坊会館｜参加無料
           </p>
           <Link
             href="/tarobo"

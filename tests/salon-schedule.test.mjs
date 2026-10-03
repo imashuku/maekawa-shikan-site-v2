@@ -3,8 +3,10 @@ import test from "node:test";
 import { REAL_EVENT_POLICIES } from "../src/lib/event-policy.ts";
 import {
   formatSessionDate,
+  formatRealSessionTime,
   getNextOnlineSession,
   getNextRealSession,
+  getUpcomingRealSessions,
   onlineSessions,
   realSessions,
 } from "../src/lib/salon-schedule.ts";
@@ -85,7 +87,31 @@ test("リアルは日程を使い切ると null（＝サイトは「調整中」
     getNextRealSession(new Date("2026-09-30T23:59:59+09:00"))?.isoDate,
     "2026-09-30",
   );
-  assert.equal(getNextRealSession(new Date("2026-10-01T00:00:00+09:00")), null);
+  assert.equal(getNextRealSession(new Date("2026-12-24T00:00:00+09:00")), null);
+});
+
+test("開催後は次の予定に切り替わり、終了済みの日程は一覧に残らない", () => {
+  for (const [now, expected] of [
+    ["2026-10-01T00:00:00+09:00", "2026-10-28"],
+    ["2026-10-29T00:00:00+09:00", "2026-11-26"],
+    ["2026-11-27T00:00:00+09:00", "2026-12-23"],
+  ]) {
+    assert.equal(getNextRealSession(new Date(now))?.isoDate, expected);
+    assert.equal(getUpcomingRealSessions(new Date(now))[0]?.isoDate, expected);
+  }
+  assert.equal(getUpcomingRealSessions(new Date("2026-09-30T15:00:00Z")).length, 3);
+});
+
+test("確定した終了時刻を表示し、未確定の回は開始時刻だけにする", () => {
+  const next = getNextRealSession(new Date("2026-10-01T00:00:00+09:00"));
+  assert.equal(formatRealSessionTime(next), "18:30〜21:00");
+  const november = getNextRealSession(new Date("2026-10-29T00:00:00+09:00"));
+  assert.equal(formatRealSessionTime(november), "18:30〜");
+  assert.equal(next.venue, undefined);
+  assert.equal(next.capacity, undefined);
+  assert.notEqual(next.registrationViaLine, true);
+  assert.equal(november.venue, "SATSUKI-RO");
+  assert.equal(formatRealSessionTime(realSessions[0]), "18:30〜20:30");
 });
 
 test("リアルの日程と申込受付の日付がずれていない", () => {

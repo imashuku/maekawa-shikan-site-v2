@@ -18,9 +18,25 @@ export const REAL_EVENT_POLICIES: Record<string, RegistrationPolicy> = {
     closesAt: "2026-08-27T18:30:00+09:00",
   },
   "2026-09-30": {
-    status: "open",
+    status: "full",
     opensAt: "2026-07-30T00:00:00+09:00",
     closesAt: "2026-09-30T18:30:00+09:00",
+  },
+  // 日程告知のみ。会計イベント・申込条件を確認してから受付を開く。
+  "2026-10-28": {
+    status: "draft",
+    opensAt: "2026-10-01T00:00:00+09:00",
+    closesAt: "2026-10-28T18:30:00+09:00",
+  },
+  "2026-11-26": {
+    status: "draft",
+    opensAt: "2026-10-01T00:00:00+09:00",
+    closesAt: "2026-11-26T18:30:00+09:00",
+  },
+  "2026-12-23": {
+    status: "draft",
+    opensAt: "2026-10-01T00:00:00+09:00",
+    closesAt: "2026-12-23T18:30:00+09:00",
   },
 };
 
@@ -38,5 +54,11 @@ export function getRegistrationState(
 export function listOpenRegistrationDates(now = new Date()): string[] {
   return Object.keys(REAL_EVENT_POLICIES)
     .filter((date) => getRegistrationState(date, now) === "open")
+    .sort();
+}
+
+export function listFullRegistrationDates(now = new Date()): string[] {
+  return Object.keys(REAL_EVENT_POLICIES)
+    .filter((date) => getRegistrationState(date, now) === "full")
     .sort();
 }

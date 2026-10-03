@@ -1,8 +1,10 @@
 import db from "@/lib/db";
 import {
   getRegistrationState,
+  listFullRegistrationDates,
   listOpenRegistrationDates,
 } from "@/lib/event-policy";
+import { realSessions } from "@/lib/salon-schedule";
 
 export type PublicRealEvent = {
   id: number;
@@ -15,7 +17,8 @@ export type PublicRealEvent = {
 export async function getOpenRealEvent(
   now = new Date(),
 ): Promise<PublicRealEvent | null> {
-  const dates = listOpenRegistrationDates(now);
+  const openDates = listOpenRegistrationDates(now);
+  const dates = openDates.length > 0 ? openDates : listFullRegistrationDates(now);
   if (dates.length === 0) return null;
 
   const placeholders = dates.map(() => "?").join(", ");
@@ -29,15 +32,26 @@ export async function getOpenRealEvent(
   });
 
   const event = result.rows[0] as unknown as PublicRealEvent | undefined;
-  if (!event || getRegistrationState(event.event_date, now) !== "open") {
+  const state = event ? getRegistrationState(String(event.event_date), now) : null;
+  if (!event || (state !== "open" && state !== "full")) {
     return null;
   }
+
+  const scheduledSession = realSessions.find(
+    (session) => session.isoDate === String(event.event_date),
+  );
 
   return {
     id: Number(event.id),
     name: String(event.name),
     event_date: String(event.event_date),
     venue: String(event.venue),
-    notes: event.notes == null ? null : String(event.notes),
+    notes: scheduledSession?.theme
+      ? [scheduledSession.theme, scheduledSession.note]
+          .filter(Boolean)
+          .join("　")
+      : event.notes == null
+        ? null
+        : String(event.notes),
   };
 }

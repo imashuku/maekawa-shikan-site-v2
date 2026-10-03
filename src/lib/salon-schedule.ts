@@ -102,7 +102,12 @@ export type RealSession = {
   /** 開催日（JST） */
   isoDate: string;
   startTime: string;
-  endTime: string;
+  endTime?: string;
+  venue?: string;
+  feeYen?: number;
+  capacity?: number;
+  afterparty?: boolean;
+  registrationViaLine?: boolean;
   title: string;
   /** 前川さんから届く回ごとの演題。未定の回は省略でき、その場合は回次だけを表示する */
   theme?: string;
@@ -130,10 +135,45 @@ export const realSessions: readonly RealSession[] = [
     startTime: "18:30",
     endTime: "20:30",
     title: "深層編 第2回",
-    theme: "惟喬親王　〜平安時代とは何だったのか？〜",
+    theme: "奈良から平安へ〜近江が次の時代に渡したモノは何だったのか〜",
     note: "初めての方へ、冒頭に表層編のダイジェストを用意します。",
   },
+  // 日程・開始時刻は確認済み。10月会場は会場探しの記録を受け暫定非表示。
+  {
+    isoDate: "2026-10-28",
+    startTime: "18:30",
+    endTime: "21:00",
+    feeYen: 2000,
+    afterparty: true,
+    title: "近江の歴史を語る会",
+    note: "参加費2,000円。会場・定員・演題・参加方法は近日公開です。受付準備中のため、参加希望のご連絡だけで申込確定にはなりません。懇親会の詳細は別途ご案内します。",
+  },
+  {
+    isoDate: "2026-11-26",
+    startTime: "18:30",
+    venue: "SATSUKI-RO",
+    title: "近江の歴史を語る会",
+    note: "参加希望はLINEでお寄せください。参加費・終了時刻などの詳細をご案内してから参加を確定します。",
+  },
+  {
+    isoDate: "2026-12-23",
+    startTime: "18:30",
+    venue: "SATSUKI-RO",
+    title: "近江の歴史を語る会",
+    note: "参加希望はLINEでお寄せください。参加費・終了時刻などの詳細をご案内してから参加を確定します。",
+  },
 ];
+
+/** 終了時刻未確定の回は開始時刻だけを表示する。 */
+export function formatRealSessionTime(session: RealSession): string {
+  return `${session.startTime}〜${session.endTime ?? ""}`;
+}
+
+export function getUpcomingRealSessions(now = new Date()): RealSession[] {
+  return realSessions.filter(
+    (session) => now.getTime() < getSwitchoverTime(session.isoDate),
+  );
+}
 
 /** オンラインと同じく、開催日の翌日0:00（JST）に次の回へ切り替わる */
 export function getNextRealSession(now = new Date()): RealSession | null {

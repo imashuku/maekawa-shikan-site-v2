@@ -1,10 +1,12 @@
 import {
   formatSessionDate,
+  formatRealSessionTime,
   getNextOnlineSession,
   getNextRealSession,
   onlineSessions,
   realSessions,
 } from "@/lib/salon-schedule";
+import { getRegistrationState } from "@/lib/event-policy";
 
 export const siteConfig = {
   brand: "前川史観",
@@ -27,17 +29,17 @@ export const salonChoices = [
   {
     key: "online",
     eyebrow: "ONLINE SALON",
-    title: "オンラインサロン",
-    summary: "全国から参加でき、これまでの回もアーカイブでたどれます。",
-    availability: "開催途中から、いつでも参加できます",
+    title: "近江にみちびかれて",
+    summary: "オンライン歴史ラウンジ。身近な土地の歴史を、自宅から深く学びたい方へ。",
+    availability: "自宅から深く学ぶ｜気になる回だけでも",
     href: "/online",
   },
   {
     key: "real",
     eyebrow: "REAL SALON",
-    title: "リアルサロン",
+    title: "近江の歴史を語る会",
     summary: "近江で同じ場を囲み、前川真司と対話しながら読み解きます。",
-    availability: "表層編未受講でも、深層編から参加できます",
+    availability: "同じ場で学び、問いを交わす｜初参加も歓迎",
     href: "/real",
   },
 ] as const;
@@ -46,6 +48,7 @@ export type SalonCard = {
   format: "オンライン" | "リアル";
   date: string;
   time: string | null;
+  venue?: string;
   title: string;
   /** 回ごとの演題。見出しとは別行で見せる。持たない回は null */
   theme: string | null;
@@ -53,10 +56,14 @@ export type SalonCard = {
   cta: { label: string; href: string; external: boolean };
 };
 
+export function realLineRegistrationUrl(isoDate: string): string {
+  return `https://line.me/R/oaMessage/%40918kbaia/?${encodeURIComponent(`${formatSessionDate(isoDate)}のリアル講座に参加します。`)}`;
+}
+
 const onlineSalon = {
   format: "オンライン",
   time: "19:00–21:00",
-  note: "アーカイブ視聴があるため、途中参加でも第1回から学べます。",
+  note: "近江の歴史を自宅から深く学びたい方へ。全10回パスは全回、単発参加はその回のアーカイブをご覧いただけます。",
   cta: { label: "詳細を見る", href: "/online", external: false },
 } as const;
 
@@ -117,10 +124,21 @@ export function getUpcomingRealSalon(now = new Date()): SalonCard {
   return {
     ...realSalon,
     date: formatSessionDate(next.isoDate),
-    time: `${next.startTime}–${next.endTime}`,
+    time: formatRealSessionTime(next),
+    venue: next.venue ?? "調整中（近日公開）",
     title: next.title,
     theme: next.theme ? protectThemeWrapping(next.theme) : null,
     note: next.note,
+    cta: next.registrationViaLine
+      && getRegistrationState(next.isoDate, now) === "draft"
+      ? { label: "LINEで参加を申し込む", href: realLineRegistrationUrl(next.isoDate), external: true }
+      : getRegistrationState(next.isoDate, now) === "open"
+      ? realSalon.cta
+      : {
+          label: "参加希望をLINEで伝える",
+          href: `https://line.me/R/oaMessage/%40918kbaia/?${encodeURIComponent(`${formatSessionDate(next.isoDate)}のリアル講座に参加希望です。詳細の案内をお願いします。`)}`,
+          external: true,
+        },
   };
 }
 
@@ -142,7 +160,7 @@ export const realProgram = {
     title: "表層編",
     label: "入口となる全体地図",
     description:
-      "近江の1万3000年を体系的にたどる入門編。第2期は参加希望を受け付けます。",
+      "近江の1万3000年を体系的にたどる入門編。第2期の詳細は近日公開です。",
   },
   deep: {
     title: "深層編",
@@ -167,8 +185,8 @@ export const engagementWays = [
     number: "02",
     title: "紹介する",
     body: "気になった物語やサロンを、歴史の好きな友人へ手渡す。",
-    href: "/#stories",
-    label: "物語を見る",
+    href: "/tarobo#share",
+    label: "友人に送る紹介文を見る",
   },
   {
     number: "03",
