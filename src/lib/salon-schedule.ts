@@ -115,7 +115,7 @@ export type RealSession = {
 };
 
 /**
- * リアルサロン（SATSUKI-RO）の開催日程。
+ * リアルサロンの開催日程。
  * オンラインと違い全10回のような決まった連番ではないので、
  * 新しい回が決まったらここに足す。ここが空になると、サイトは
  * 「次回日程は調整中」の表示に切り替わる。
@@ -138,29 +138,79 @@ export const realSessions: readonly RealSession[] = [
     theme: "奈良から平安へ〜近江が次の時代に渡したモノは何だったのか〜",
     note: "初めての方へ、冒頭に表層編のダイジェストを用意します。",
   },
-  // 日程・開始時刻は確認済み。10月会場は会場探しの記録を受け暫定非表示。
+  // 日程・開始時刻・会場は確認済み。受付条件は event-policy の状態を参照する。
   {
     isoDate: "2026-10-28",
     startTime: "18:30",
     endTime: "21:00",
+    venue: "太子ホール",
     feeYen: 2000,
+    capacity: 50,
     afterparty: true,
-    title: "近江の歴史を語る会",
-    note: "参加費2,000円。会場・定員・演題・参加方法は近日公開です。受付準備中のため、参加希望のご連絡だけで申込確定にはなりません。懇親会の詳細は別途ご案内します。",
+    title: "深層編",
+    note: "参加費2,000円・定員50名。演題・参加方法は近日公開です。受付準備中のため、参加希望のご連絡だけで申込確定にはなりません。懇親会の詳細は別途ご案内します。",
   },
   {
     isoDate: "2026-11-26",
     startTime: "18:30",
+    endTime: "21:00",
+    feeYen: 2000,
     venue: "SATSUKI-RO",
-    title: "近江の歴史を語る会",
-    note: "参加希望はLINEでお寄せください。参加費・終了時刻などの詳細をご案内してから参加を確定します。",
+    registrationViaLine: true,
+    title: "近江をひもとく｜深層編",
+    theme: "近江の源平〜源義経と佐々木六角・京極の室町時代",
+    note: "参加費2,000円。終了は21:00を予定しています。公式LINEでお申し込みください。運営からの返信をもって参加確定となります。",
   },
   {
     isoDate: "2026-12-23",
     startTime: "18:30",
-    venue: "SATSUKI-RO",
-    title: "近江の歴史を語る会",
-    note: "参加希望はLINEでお寄せください。参加費・終了時刻などの詳細をご案内してから参加を確定します。",
+    endTime: "21:00",
+    feeYen: 2000,
+    venue: "太子ホール",
+    registrationViaLine: true,
+    title: "近江をひもとく｜深層編",
+    theme: "近江商人〜三井家発祥の地・東近江と日本経済の深層",
+    note: "参加費2,000円。終了は21:00を予定しています。公式LINEでお申し込みください。運営からの返信をもって参加確定となります。",
+  },
+  {
+    isoDate: "2027-01-28",
+    startTime: "18:30",
+    venue: "ショッピングプラザアピア 4階会議室",
+    title: "近江をひもとく｜深層編",
+    theme: "未定",
+    note: "演題・参加方法は決まり次第、このページと公式LINEでご案内します。",
+  },
+  {
+    isoDate: "2027-02-25",
+    startTime: "18:30",
+    venue: "ショッピングプラザアピア 4階会議室",
+    title: "近江をひもとく｜深層編",
+    theme: "未定",
+    note: "演題・参加方法は決まり次第、このページと公式LINEでご案内します。",
+  },
+  {
+    isoDate: "2027-03-25",
+    startTime: "18:30",
+    venue: "ショッピングプラザアピア 4階会議室",
+    title: "近江をひもとく｜深層編",
+    theme: "未定",
+    note: "演題・参加方法は決まり次第、このページと公式LINEでご案内します。",
+  },
+  {
+    isoDate: "2027-04-29",
+    startTime: "18:30",
+    venue: "ショッピングプラザアピア 4階会議室",
+    title: "近江をひもとく｜深層編",
+    theme: "未定",
+    note: "演題・参加方法は決まり次第、このページと公式LINEでご案内します。",
+  },
+  {
+    isoDate: "2027-05-27",
+    startTime: "18:30",
+    venue: "ショッピングプラザアピア 4階会議室",
+    title: "近江をひもとく｜深層編",
+    theme: "未定",
+    note: "演題・参加方法は決まり次第、このページと公式LINEでご案内します。",
   },
 ];
 
@@ -182,4 +232,38 @@ export function getNextRealSession(now = new Date()): RealSession | null {
       (session) => now.getTime() < getSwitchoverTime(session.isoDate),
     ) ?? null
   );
+}
+
+
+/** 太郎坊の三夜。トップ・詳細・紹介文の次回判定を共通にする。 */
+export const taroboNights = [
+  {
+    number: "第一夜",
+    isoDate: "2026-10-18",
+    title: "その山には、何があるのか",
+    subtitle: "山の名前、岩、天狗の伝承をたどる",
+    topics: ["「太郎坊」とは誰の名前なのか", "赤神山の岩と山の成り立ち", "山に残る伝承の謎"],
+  },
+  {
+    number: "第二夜",
+    isoDate: "2026-11-08",
+    title: "その山からは、何が見えるのか",
+    subtitle: "見渡す近江の平野に重なる物語",
+    topics: ["田んぼに映る、もうひとつの太郎坊", "山のふもとで交わされた恋の歌", "この山から見える歴史の舞台"],
+  },
+  {
+    number: "第三夜",
+    isoDate: "2026-11-28",
+    title: "その山の、これまでとこれから",
+    subtitle: "千年つないできた人たちと、これからの舞台",
+    topics: ["江戸時代の山上の通信", "お火焚大祭と鳥居の話", "太郎坊宮の舞台を未来につなぐ仕事"],
+  },
+] as const;
+
+export function getUpcomingTaroboNights(now = new Date()) {
+  return taroboNights.filter((night) => now.getTime() < getSwitchoverTime(night.isoDate));
+}
+
+export function getNextTaroboNight(now = new Date()) {
+  return getUpcomingTaroboNights(now)[0] ?? null;
 }

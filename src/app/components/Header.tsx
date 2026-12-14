@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const navItems = [
-  { label: "オンライン", href: "/online" },
-  { label: "リアル", href: "/real" },
+  { label: "オンラインで参加", href: "/online" },
+  { label: "会場で参加", href: "/real" },
   { label: "前川真司", href: "/profile" },
   { label: "物語", href: "/#stories" },
   { label: "出版への道", href: "/publication" },

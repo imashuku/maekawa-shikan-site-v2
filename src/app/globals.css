@@ -75,6 +75,35 @@ body {
   font-family: var(--font-sans);
 }
 
+/* 日本語の改行（B9/K1）: 語や文節の途中で折らない。
+   - auto-phrase: 文節で折り返す（Chrome系。Safari・Firefoxは無視して通常の折り返しになる）
+   - break-word: 1文節が行より長いときだけ文節の途中で折り、はみ出しを防ぐ
+   - strict: 小書きのかな・長音を行頭に置かない（Safariでも効く）
+   keep-all は使わない（Safariでは句読点でしか折れず、本文がはみ出す）。
+   見出しは行の長さを揃える。本文に text-wrap: pretty は使わない
+   （Chrome では pretty が auto-phrase の区切りを無視し「どう／ぞ」「参加方／法」と折るため）。
+   Safariでも崩したくない見出し・固有名詞は Phrases 部品と .nobr で保護する。 */
+html:lang(ja) body {
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/* 固有名詞・定型句をひと塊で送る（例「4階会議室」「ショッピングプラザアピア」）。
+   inline-block は行に収まる限り途中で折れず、行より長いときだけ中で折れるので、はみ出さない。 */
+.nobr {
+  display: inline-block;
+}
+
 :focus-visible {
   outline: 3px solid color-mix(in srgb, var(--kokihi) 70%, white);
   outline-offset: 4px;

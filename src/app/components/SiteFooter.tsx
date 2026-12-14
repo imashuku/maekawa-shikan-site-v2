@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
+import Phrases from "./Phrases";
 
 export default function SiteFooter() {
   return (
@@ -13,18 +14,31 @@ export default function SiteFooter() {
             {siteConfig.project}｜{siteConfig.person}
           </p>
           <p className="mt-5 max-w-sm text-xs leading-6 text-kinari/70">
-            近江から日本史を読み替え、まだ語られていない物語をひらく。
+            <Phrases parts={["近江から", "日本史を", "読み替え、", "まだ", "語られていない", "物語をひらく。"]} />
           </p>
+          <div className="mt-6 border-t border-kinari/20 pt-5 text-xs leading-7 text-kinari/80">
+            <p>サービス名：{siteConfig.project}</p>
+            <p>講師・語り手：{siteConfig.person}</p>
+            <p>運営：{siteConfig.operator.name}</p>
+            <p className="mt-2 break-all">
+              <a href={`mailto:${siteConfig.operator.email}`} className="underline underline-offset-4">{siteConfig.operator.email}</a>
+            </p>
+            <p><a href={siteConfig.operator.phoneHref} className="underline underline-offset-4">{siteConfig.operator.phone}</a></p>
+            <Link href="/contact#operator" className="mt-2 inline-block underline underline-offset-4">運営情報・所在地を見る</Link>
+          </div>
         </div>
         <nav
           aria-label="フッターナビゲーション"
           className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm md:justify-self-end"
         >
-          <Link href="/online">オンラインサロン</Link>
-          <Link href="/real">リアルサロン</Link>
+          <Link href="/online">オンラインで参加</Link>
+          <Link href="/real">会場で参加</Link>
+          <Link href="/notogawa"><Phrases parts={["能登川講演会の", "開催報告"]} /></Link>
+          <Link href="/activities">活動報告</Link>
           <Link href="/profile">前川真司</Link>
           <Link href="/publication">出版への道</Link>
           <Link href="/contact">お問い合わせ</Link>
+          <Link href="/contact#operator">運営情報</Link>
           <a
             href={siteConfig.urls.line}
             target="_blank"

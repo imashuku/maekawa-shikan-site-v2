@@ -1,0 +1,43 @@
+{
+  "request": "サイトにサービス名・運営会社・講師の関係と連絡先を明記",
+  "scope": [
+    "src/content/site.ts",
+    "src/app/contact/page.tsx",
+    "src/app/contact/layout.tsx",
+    "src/app/components/SiteFooter.tsx"
+  ],
+  "productionUrl": "https://maekawashikan.jp/contact#operator",
+  "deploymentVersion": "32c36127-982f-41bc-bdba-4ce279b91c3b",
+  "rollbackVersion": "17e23eb1-5099-4281-838b-bca3e7bd73ac",
+  "sourceFiles": [
+    "../../../../docs/brand-structure.md",
+    "../../../../docs/mail-gmail-setup.md",
+    "https://www.step-out.jp/about",
+    "https://www.step-out.jp/legal",
+    "LINE前回申請内容（同チャットで実画面確認）"
+  ],
+  "verification": {
+    "eslint": "passed for the four changed files",
+    "diffCheck": "passed",
+    "cloudflareBuild": "passed, including TypeScript validation",
+    "deployDryRun": "passed",
+    "publicBrowser": "Home footer -> contact#operator; online footer -> contact#operator; actual updated service/operator/lecturer/address/mail/phone confirmed",
+    "viewports": "1510px and 390px; no horizontal overflow; screenshots inspected",
+    "browserConsole": "no errors returned for contact and online pages",
+    "contactLinks": [
+      "mailto:info@maekawashikan.jp",
+      "tel:08032040317",
+      "https://www.step-out.jp/"
+    ],
+    "workerLogs": "Inspected published version requests with HTTP 200, outcome ok, empty exceptions",
+    "cliHttpCheck": "HTTP 403 for urllib requests; not treated as successful HTTP verification; used actual browser and Worker logs instead"
+  },
+  "limitations": [
+    "No new email sent or telephone call placed; link destinations inspected.",
+    "No LINE settings or certification application changed.",
+    "Dependency bundle warning about comparison with negative zero; no changes to generated dependency code."
+  ],
+  "existingChanges": "Pre-existing uncommitted changes preserved; no commit or push; session-only patch saved.",
+  "baseline": "/var/folders/kx/6g8v_z8j1x3d2y4zdwl9ww4m0000gn/T/maekawa-operator-baseline-b6k_dbgz",
+  "workflow": "marketing-web-director consulted; localized content addition is excluded from full redesign workflow; preserved existing styles and layout. React best practices and Cloudflare/Wrangler guidance applied."
+}

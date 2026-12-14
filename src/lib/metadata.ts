@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://maekawa-shikan-site-v2.vercel.app";
+  "https://maekawashikan.jp";
 export const SITE_NAME = "前川史観｜それはまことですか？";
 export const DEFAULT_OG_IMAGE = "/og-image.jpg";
 
@@ -51,6 +51,7 @@ export function buildMetadata({
 
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: {
     default:
       "前川史観｜それはまことですか？― 前川真司が近江から読み解く、もう一つの日本史",

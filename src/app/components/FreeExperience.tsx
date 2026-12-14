@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 import SectionHeading from "./SectionHeading";
+import Image from "./OptimizedImage";
+import YouTubeVideo from "./YouTubeVideo";
+import Phrases from "./Phrases";
 
 export default function FreeExperience() {
   return (
@@ -13,22 +16,16 @@ export default function FreeExperience() {
         />
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.45fr_0.75fr]">
           <div>
-            <div className="relative aspect-video overflow-hidden bg-sumi-dark shadow-xl">
-              <iframe
-                className="absolute inset-0 h-full w-full"
-                src={siteConfig.urls.youtubeEmbed}
-                title="前川史観 オンライン歴史ラウンジへの招待動画"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
+            <YouTubeVideo embedUrl={siteConfig.urls.youtubeEmbed} title="前川史観 オンライン歴史ラウンジへの招待動画">
+              <Image src="/video-invitation.webp" alt="" fill sizes="(min-width: 1024px) 715px, 100vw" className="object-cover" />
+            </YouTubeVideo>
             <p className="mt-4 text-sm leading-7 text-sumi/70">
               オンライン歴史ラウンジ「近江にみちびかれて」への招待動画
             </p>
           </div>
           <div className="border-t-4 border-ai bg-paper p-7 md:p-8">
             <p className="text-xs font-bold tracking-[0.2em] text-ai">READ</p>
-            <h3 className="mt-4 text-2xl font-bold">文章から、静かに読む。</h3>
+            <h3 className="mt-4 text-2xl font-bold"><Phrases text="文章から、静かに読む。" /></h3>
             <p className="mt-4 text-sm leading-7 text-sumi/75">
               現地で出会った痕跡や、教科書の余白にある物語をnoteで紹介しています。
             </p>

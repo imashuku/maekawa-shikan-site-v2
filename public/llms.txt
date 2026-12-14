@@ -1,0 +1,16 @@
+# 前川史観｜それはまことですか？
+
+> 前川真司が近江の歴史を読み解くプロジェクトです。講座、出版に向けた活動、開催報告を掲載しています。
+
+## プロジェクト
+
+- [トップページ](https://maekawashikan.jp/): 前川史観の活動と最新の案内。
+- [前川真司のプロフィール](https://maekawashikan.jp/profile): 講師のプロフィールと活動。
+- [出版への道](https://maekawashikan.jp/publication): 出版に向けた取り組み。
+- [活動報告](https://maekawashikan.jp/activities): 講座や関連活動の記録。
+
+## 講座
+
+- [会場講座「近江をひもとく」](https://maekawashikan.jp/real): 対面歴史講座の案内。
+- [オンラインサロン「近江にみちびかれて」](https://maekawashikan.jp/online): オンラインで学ぶ講座の案内。
+- [お問い合わせ](https://maekawashikan.jp/contact): 講演、取材、協業に関する窓口。

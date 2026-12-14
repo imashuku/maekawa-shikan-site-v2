@@ -1,10 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import campaign from "@/content/october-campaign.json";
 
-export default function ShareInvitation() {
-  const [text, setText] = useState(campaign.invitation);
+export default function ShareInvitation({ invitation }: { invitation: string | null }) {
+  const [text, setText] = useState(invitation ?? "");
   const [status, setStatus] = useState("");
   const field = useRef<HTMLTextAreaElement>(null);
 
@@ -17,6 +16,10 @@ export default function ShareInvitation() {
       field.current?.select();
       setStatus("コピーできませんでした。選択した紹介文を、長押しまたはコピー操作でコピーしてください。");
     }
+  }
+
+  if (!invitation) {
+    return <section id="share" className="scroll-mt-24 bg-paper px-5 py-16 text-center"><h2 className="text-2xl font-bold">この講座の受付は終了しました</h2><a href="/real#schedule" className="mt-5 inline-block font-bold text-ai underline">今後の会場講座を見る →</a></section>;
   }
 
   return (

@@ -1,5 +1,6 @@
-import Image from "next/image";
+import Image from "./OptimizedImage";
 import Link from "next/link";
+import Phrases from "./Phrases";
 
 export default function ProfileTeaser() {
   return (
@@ -23,16 +24,16 @@ export default function ProfileTeaser() {
           </p>
           <h2 className="mt-4 text-4xl font-bold md:text-6xl">前川 真司</h2>
           <p className="mt-4 font-bold text-ai">
-            近江史コンテンツプロデューサー／歴史講演家
+            <Phrases parts={["近江史コンテンツプロデューサー／", "歴史講演家"]} />
           </p>
           <p className="mt-7 max-w-2xl leading-8 text-sumi/75">
             地域の現場で見つけた痕跡をつなぎ、近江から日本史全体を読み替える。
-            前川史観は、史資料と先行研究、現地で受け継がれた記憶、そして参加者との対話から育つ歴史の見取り図です。
+            前川史観は、史資料と先行研究、現地で受け継がれた記憶、そして参加者との対話から育つ歴史の<span className="nobr">見取り図</span>です。
           </p>
           <blockquote className="mt-8 border-l-2 border-kokihi pl-5 font-serif text-xl leading-9 text-sumi-dark">
-            日本の歴史を10巻の本にまとめたら、
+            <Phrases parts={["日本の歴史を", "10巻の本に", "まとめたら、"]} />
             <br />
-            そこに近江の登場しない巻は無い。
+            <Phrases parts={["そこに近江の", "登場しない巻は", "無い。"]} />
           </blockquote>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link

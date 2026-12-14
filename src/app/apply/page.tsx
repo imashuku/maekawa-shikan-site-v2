@@ -33,7 +33,7 @@ export default async function ApplyPage() {
         <p className="mt-6 leading-8 text-sumi/70">
           {nextSession.date} {nextSession.time}｜{nextSession.venue}。{nextSession.note}
         </p>
-        <p className="mt-3 text-sm leading-7">LINEが開かない方は<a className="underline" href={siteConfig.urls.line}>公式LINE</a>から「{nextSession.date} {lineRegistration ? "参加します" : "参加希望"}」とお送りください。{lineRegistration ? "懇親会も希望する方は「懇親会希望」と添えてください。" : "参加希望の連絡だけで申込確定にはなりません。"}</p>
+        <p className="mt-3 text-sm leading-7">LINEが開かない方は<a className="underline" href={siteConfig.urls.line}>公式LINE</a>から「{nextSession.date} {lineRegistration ? "参加します" : "参加希望"}」とお送りください。{lineRegistration ? "お名前・参加人数を添えてお送りください。運営からの返信をもって参加確定となります。" : "参加希望の連絡だけで申込確定にはなりません。"}</p>
         <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
           <a
             href={lineUrl}

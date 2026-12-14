@@ -145,7 +145,7 @@ export async function POST(request: NextRequest) {
       { headers: noStoreHeaders },
     );
   } catch (error) {
-    console.error("Apply error:", error);
+    console.error("Apply error:", error instanceof Error ? error.stack : error);
     return NextResponse.json(
       { error: "申込処理に失敗しました" },
       { status: 500, headers: noStoreHeaders },

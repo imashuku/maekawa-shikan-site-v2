@@ -38,6 +38,31 @@ export const REAL_EVENT_POLICIES: Record<string, RegistrationPolicy> = {
     opensAt: "2026-10-01T00:00:00+09:00",
     closesAt: "2026-12-23T18:30:00+09:00",
   },
+  "2027-01-28": {
+    status: "draft",
+    opensAt: "2026-12-24T00:00:00+09:00",
+    closesAt: "2027-01-28T18:30:00+09:00",
+  },
+  "2027-02-25": {
+    status: "draft",
+    opensAt: "2026-12-24T00:00:00+09:00",
+    closesAt: "2027-02-25T18:30:00+09:00",
+  },
+  "2027-03-25": {
+    status: "draft",
+    opensAt: "2026-12-24T00:00:00+09:00",
+    closesAt: "2027-03-25T18:30:00+09:00",
+  },
+  "2027-04-29": {
+    status: "draft",
+    opensAt: "2026-12-24T00:00:00+09:00",
+    closesAt: "2027-04-29T18:30:00+09:00",
+  },
+  "2027-05-27": {
+    status: "draft",
+    opensAt: "2026-12-24T00:00:00+09:00",
+    closesAt: "2027-05-27T18:30:00+09:00",
+  },
 };
 
 export function getRegistrationState(

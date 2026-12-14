@@ -2,6 +2,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/JsonLd";
 import { getUpcomingOnlineSalon } from "@/content/site";
 import { buildMetadata, SITE_URL } from "@/lib/metadata";
+import { entityIds } from "@/lib/structured-data";
 
 export const metadata = buildMetadata({
   title: "前川真司 公式プロフィール｜近江史・講演・それはまことですか？",
@@ -22,6 +23,7 @@ export default function ProfilePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Person",
+          "@id": entityIds.person,
           name: "前川真司",
           url: `${SITE_URL}/profile`,
           image: `${SITE_URL}/profile.png`,
@@ -97,12 +99,12 @@ export default function ProfilePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              { label: "講演会", body: "近江の歴史を学ぶ会／企業・団体・学校向けの歴史講演" },
-              { label: "オンライン講座", body: "Zoom歴史ラウンジ「それまこオンライン」" },
+              { label: "講演会", body: "会場講座「近江をひもとく」／企業・団体・学校向けの歴史講演" },
+              { label: "オンライン講座", body: "オンライン歴史ラウンジ「近江にみちびかれて」" },
               { label: "YouTube", body: "「それはまことですか？」近江百ものがたり、解説シリーズ" },
               { label: "note", body: "「もう一つの日本史」を15年の現地調査から書き下ろし" },
               { label: "ガイド・ツアー", body: "近江ミステリーツアー、MKタクシー連携の歴史解説ガイド" },
-              { label: "教材・カリキュラム", body: "『近江解体新書』オンライン版／高校教員として歴史総合の教材制作" },
+              { label: "教材・カリキュラム", body: "オンライン講座「近江にみちびかれて」深層編のカリキュラム／高校教員として歴史総合の教材制作" },
             ].map((item) => (
               <div key={item.label} className="border-l-2 border-kokihi/60 pl-5 py-2">
                 <div className="font-serif font-bold text-sumi-dark mb-1">{item.label}</div>
@@ -338,9 +340,9 @@ export default function ProfilePage() {
             </article>
 
             <article className="bg-white p-8 md:p-10 shadow-sm border border-sumi/10">
-              <h3 className="text-xl font-serif font-bold text-sumi-dark mb-4">『近江解体新書』</h3>
+              <h3 className="text-xl font-serif font-bold text-sumi-dark mb-4">近江にみちびかれて｜深層編</h3>
               <p className="text-base leading-8 text-sumi">
-                近江を解剖するように、土地・人・物語を構造化して伝えるオンライン教材。現在カリキュラム設計中。
+                オンライン講座「近江にみちびかれて」の深層編。近江を解剖するように、土地・人・物語を構造化して伝える内容です。現在カリキュラム設計中。
               </p>
             </article>
 
@@ -391,13 +393,13 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      {/* Section 8: 体制 */}
-      <section className="relative z-10 w-full py-20 md:py-32 bg-kinari">
+      {/* Section 8: 体制 — 役割と氏名に統一 */}
+      <section className="relative z-10 w-full py-20 md:py-32 bg-kinari" aria-labelledby="profile-team-title">
         <div className="max-w-3xl mx-auto px-6">
           <span className="text-kokihi text-xs font-bold tracking-widest mb-4 block">
             TEAM
           </span>
-          <h2 className="text-2xl md:text-3xl font-serif font-bold text-sumi-dark mb-12 leading-relaxed">
+          <h2 id="profile-team-title" className="text-2xl md:text-3xl font-serif font-bold text-sumi-dark mb-12 leading-relaxed">
             体制
           </h2>
 
@@ -409,10 +411,16 @@ export default function ProfilePage() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 py-4 gap-2">
                 <dt className="font-bold text-kokihi text-sm md:text-base">
-                  企画・コンテンツ編集・ブランディング
+                  <span className="inline-block">オンラインサロンの</span><span className="inline-block">ナビゲーター</span>
+                </dt>
+                <dd className="md:col-span-2 text-sm md:text-base text-sumi">小林 悦子</dd>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 py-4 gap-2">
+                <dt className="font-bold text-kokihi text-sm md:text-base">
+                  <span className="inline-block">企画・</span><span className="inline-block">コンテンツ編集・</span><span className="inline-block">ブランディング</span>
                 </dt>
                 <dd className="md:col-span-2 text-sm md:text-base text-sumi">
-                  今宿 裕昭（元博報堂プロデューサー／プロボノ）
+                  今宿 裕昭
                 </dd>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 py-4 gap-2">
@@ -424,7 +432,7 @@ export default function ProfilePage() {
                     href="/contact"
                     className="border-b border-sumi/30 hover:text-kokihi hover:border-kokihi transition-colors"
                   >
-                    お問い合わせフォーム
+                    公式LINEでのお問い合わせ
                   </Link>
                 </dd>
               </div>

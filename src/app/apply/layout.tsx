@@ -1,9 +1,9 @@
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "リアルサロン参加お申込み",
+  title: "近江をひもとく｜参加お申込み",
   description:
-    "前川史観リアルサロンの参加お申込み。Web受付の準備中は、公式LINEからご案内します。",
+    "会場講座「近江をひもとく」は公式LINEでお申し込みください。運営からの返信をもって参加確定となります。",
   path: "/apply",
 });
 

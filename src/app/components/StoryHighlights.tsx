@@ -1,7 +1,8 @@
-import Image from "next/image";
+import Image from "./OptimizedImage";
 import Link from "next/link";
 import { stories } from "@/lib/stories";
 import SectionHeading from "./SectionHeading";
+import { Keep } from "./Phrases";
 
 export default function StoryHighlights() {
   return (
@@ -30,10 +31,10 @@ export default function StoryHighlights() {
                 </div>
                 <h3 className="mt-5 text-xl font-bold leading-8">{story.title}</h3>
                 <p className="mt-2 text-sm font-bold text-kokihi">
-                  {story.subtitle}
+                  <Keep text={story.subtitle} />
                 </p>
                 <p className="mt-4 line-clamp-3 text-sm leading-7 text-sumi/70">
-                  {story.excerpt}
+                  <Keep text={story.excerpt} />
                 </p>
                 <span className="mt-5 inline-flex border-b border-sumi/30 pb-1 text-sm font-bold">
                   物語を読む →
