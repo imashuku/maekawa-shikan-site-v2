@@ -1,0 +1,42 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "maekawa-archive-fulfillment-test",
+  "account_id": "342a3f8b9af6fe0efa98df12f7a4f81f",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "STRIPE_MODE": "test",
+    "STRIPE_LINK_ID": "plink_1Ud8KjCzJe4FKtkJ23Omk8PF",
+    "TEST_RECIPIENT": "hiroaki.imashuku@step-out.jp",
+    "MAIL_FROM": "近江にみちびかれて 事務局 <archive@step-out.jp>"
+  },
+  "d1_databases": [{
+    "binding": "ORDERS",
+    "database_name": "maekawa-archive-orders-test",
+    "database_id": "64773f26-9417-4962-8b63-6484f2e13f38"
+  }],
+  "env": {
+    "production": {
+      "name": "maekawa-archive-fulfillment",
+      "workers_dev": true,
+      "preview_urls": false,
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "vars": {
+        "STRIPE_MODE": "live",
+        "STRIPE_LINK_ID": "plink_1TbabbCpj4tNnWWyfJpGKomw",
+        "TEST_RECIPIENT": "",
+        "MAIL_FROM": "近江にみちびかれて 事務局 <archive@step-out.jp>"
+      },
+      "d1_databases": [{
+        "binding": "ORDERS",
+        "database_name": "maekawa-archive-orders",
+        "database_id": "531d1170-19df-4df8-a967-492b5236d8d9"
+      }]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path((?!(?:api|_next)(?:/|$)).*)",
+      "has": [
+        { "type": "host", "value": "maekawa-shikan-site-v2.vercel.app" }
+      ],
+      "destination": "https://maekawashikan.jp/:path",
+      "permanent": true
+    }
+  ]
+}

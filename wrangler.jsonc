@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maekawa-shikan",
+  "account_id": "342a3f8b9af6fe0efa98df12f7a4f81f",
+  "main": "custom-worker.ts",
+  "compatibility_date": "2026-11-08",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "maekawashikan.jp", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "maekawa-shikan" }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://maekawashikan.jp"
+  },
+  "observability": { "enabled": true }
+}
