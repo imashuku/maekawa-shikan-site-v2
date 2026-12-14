@@ -1,3 +1,5 @@
+import { Keep } from "./Phrases";
+
 const questions = {
   online: [
     { question: "途中の回からでも参加できますか？", answer: "開催途中からいつでも参加できます。ご自宅などからZoomで受講するオンライン講座です。" },
@@ -19,8 +21,8 @@ export default function ParticipationQuestions({ kind }: { kind: keyof typeof qu
       <h2 id="participation-questions" className="text-2xl font-bold">参加について、よくあるご質問</h2>
       <div className="mt-6 divide-y divide-sumi/15">
         {questions[kind].map((item) => <details key={item.question} className="py-5">
-          <summary className="cursor-pointer font-bold leading-7">{item.question}</summary>
-          <p className="mt-3 text-sm leading-8 text-sumi/85">{item.answer}</p>
+          <summary className="cursor-pointer font-bold leading-7"><Keep text={item.question} /></summary>
+          <p className="mt-3 text-sm leading-8 text-sumi/85"><Keep text={item.answer} /></p>
         </details>)}
       </div>
     </div>

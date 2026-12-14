@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { engagementWays, siteConfig } from "@/content/site";
 import SectionHeading from "./SectionHeading";
+import Phrases from "./Phrases";
 
 export default function EngagementWays() {
   return (
@@ -34,7 +35,7 @@ export default function EngagementWays() {
               OFFICIAL LINE
             </p>
             <h3 className="mt-2 text-2xl font-bold">
-              次の案内を、LINEで受け取る。
+              <Phrases text="次の案内を、LINEで受け取る。" />
             </h3>
           </div>
           <a

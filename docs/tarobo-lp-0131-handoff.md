@@ -6,7 +6,7 @@
 
 ## 追加・変更したファイル
 
-当初の LP 作業（下の6ファイル）は新規ファイルだけだった。その後、トップへの導線とサイトマップの追加で、既存ファイルを2つ変え、新規部品を2つ足した（この節の末尾「トップ導線・サイトマップ」）。
+当初の LP 作業（下の6ファイル）は新規ファイルだけだった。その後、トップへの導線とサイトマップの追加で、既存ファイルを3つ変え（`page.tsx`・`sitemap.ts`・`FreeLectureFeature.tsx`）、新規部品を3つ足した（`Tarobo0131Feature.tsx`・`HideAfter.tsx`・`Phrases.tsx`）。あわせて LP 本体の `src/content/tarobo-lecture-0131.ts` に終了判定（`isLectureOver`・`lectureEndsAt`）を、`tests/tarobo-lecture-0131.test.mjs` にそのテストを足した。詳しくはこの節の末尾「トップ導線・サイトマップ」。これらはすべてコミット aabd27b（2026/12/15）に入っている。
 
 ### LP 本体（新規）
 
@@ -22,22 +22,33 @@
 - `src/app/page.tsx`（既存・変更）… トップの講演会欄に `<Tarobo0131Feature />` を足した。欄が 1/31 のためだけに出ているときは、欄ごと `HideAfter` で包む
 - `src/app/sitemap.ts`（既存・変更）… `pagePath as tarobo0131Path` を読み込み、静的パスの一覧に足した（`publicEvents` 経由ではない）
 - `src/app/components/Tarobo0131Feature.tsx`（新規）… トップの案内カード。`isLectureOver()` が真ならサーバー側で出さない
+- `src/app/components/FreeLectureFeature.tsx`（既存・変更）… トップの講演会カードの共通部品。サイト改修側で作られ、当時は git 未追跡だった。`wrapPhrases` を足し、真のときは見出しと副題を `Phrases` で文節ごとに区切る（`Tarobo0131Feature` が使う）
+- `src/app/components/Phrases.tsx`（新規）… 見出しを句の塊に分けて、語の途中で改行させない部品。空白と「、」で区切る点は 1/31 ページ内の `Phrases` と同じだが、**実装は同じではない**。1/31 ページ内のほうは塊を `inline-block whitespace-nowrap`（塊の中では折れない）にし、`parts` 指定も `Keep` もない（点検スクリプトがメモリ上で描画するため、この部品を import していない）。こちらは 2026/12/15 の改行修正で、塊を `.nobr`（inline-block のみ・nowrap なし。行より長い塊は中で折れる）に変え、固有名詞・定型句を塊にする `Keep` を足した（下の「改行の修正（2026/12/15）」）
 - `src/app/components/HideAfter.tsx`（新規）… 終了時刻（`lectureEndsAt` ＝ 2027-01-31 20:30）を過ぎたら、ブラウザ側で中身を消す。トップは force-dynamic にせず、古いHTMLが配信されてもクライアント側で消えれば足りる、という方針。setTimeout の上限（約24.8日）を超える残り時間は、上限以内で待って再計算する連鎖で扱い、タブが表示に戻ったとき（visibilitychange）にも再判定する
+
+### 改行の修正（2026/12/15・未コミット）
+
+トップ・/real・サイト共通フッターで、語や文節の途中の改行（「4階会議／室」「ひら／く。」など）を直した。この修正は aabd27b には入っておらず、作業ツリーの未コミットの変更として残っている。1/31 ページの本体ファイル（`page.tsx`）は、同日の Codex レビュー対応で、締め切り日「2027年1月30日（土）」と選択肢「（昼／夜／両方）」を1つの塊にする変更だけを入れた（文言は変えていない）。
+
+- `src/app/globals.css` … サイト全体に `word-break: auto-phrase`・`overflow-wrap: break-word`・`line-break: strict`、見出しに `text-wrap: balance`。本文に `text-wrap: pretty` は使わない（Chrome では auto-phrase の区切りを無視して「どう／ぞ」と折るため）。固有名詞用の `.nobr`（inline-block）を定義
+- `src/app/components/Phrases.tsx` … 上記のとおり `Keep` を追加、塊を `.nobr` に変更。Codex レビュー対応で「惟喬親王（にまつわる）」「全10回パス」を `Keep` に足した。トップの物語カードの副題にも `Keep` を当て、/real の「この日の開催概要・参加方法 →」は矢印だけが次の行に残らないよう「参加方法 →」を1つの塊にした
+- `src/app/events/tarobo-2027-01-31/page.tsx` … 締め切りの文（`copy.closesNotice`）の中の日付（`lecture.closesLabel`）を `inline-block whitespace-nowrap` の塊にした（「2027年1月／30日」と折れていたため）。LINE・電話の案内文と LINE の文例の「（昼／夜／両方）」も、ページ内の `KeepChoice` で同じ塊にした（「（昼／夜／」「両方）」と括弧の途中で折れていたため）。文言は変えていない
+- 見出し・短い文言に `Phrases`、会場名・住所・定型句に `Keep` を当てた（よくある質問の質問文は、1文全体が1つの塊になって狭い幅で ▼ の次の行へ落ちたため、`Phrases` から `Keep` に変えた）：`SectionHeading`・`SalonParticipationChoices`・`UpcomingSalonGrid`・`FreeExperience`・`ProfileTeaser`・`StoryHighlights`・`PublicationRoad`・`EngagementWays`・`ParticipationQuestions`・`SiteFooter`・`src/app/real/page.tsx`
+- Safari は auto-phrase に対応していないため、`Phrases`／`Keep` で守っていない本文の段落は、Safari では語の途中で折れることがある
 
 ## 公開の手順（この順番どおり）
 
-1. **12ファイルを1つずつステージする**。12ファイルはすべて ~/workspace/maekawa-shikan/site/maekawa-shikan-site-v2 に入っている（2026/12/15 確認）。**作業コピー（~/workspace/maekawa-lp-0131/site、ブランチ lp/tarobo-2027-01-31）からはコピーしない**。作業コピーの版のほうが古く（受付開始 12/18・フォームURL空のまま）、コピーすると今回の変更が消える
-   - LP 本体の6ファイル：`src/content/tarobo-lecture-0131.ts`／`src/app/events/tarobo-2027-01-31/page.tsx`／`tests/tarobo-lecture-0131.test.mjs`／`scripts/check-tarobo-lp-0131.mjs`／`scripts/render-tarobo-lp-0131.mjs`／`docs/tarobo-lp-0131-handoff.md`
-   - トップ導線の6ファイル：`src/app/page.tsx`／`src/app/sitemap.ts`／`src/app/components/FreeLectureFeature.tsx`／`src/app/components/Tarobo0131Feature.tsx`／`src/app/components/HideAfter.tsx`／`src/app/components/Phrases.tsx`
-   - `src/app/events/` や `scripts/` を**ディレクトリごとステージしない**（`git add -A` も使わない）。`src/app/events/[slug]` と、`scripts/` の notogawa・画像最適化の各ファイルは別作業のもの
-   - `src/app/page.tsx` と `src/app/sitemap.ts` には、サイト改修の未コミット変更も混ざっている。今回の分だけを hunk 単位で分けてステージする（今回の分は、作業コピーの同じファイルとの差分）。分けたあとは pathspec を付けずに `git commit` する
-   - `src/app/components/FreeLectureFeature.tsx` は git 上はまだ未追跡のファイルで、ステージすると今回の `wrapPhrases`／`Phrases` 対応だけでなく、ファイル全体が入る
-2. `src/content/tarobo-lecture-0131.ts` の `reservationFormUrl` に、Google フォームの**回答用URL**（`https://docs.google.com/forms/d/e/<ID>/viewform`）を入れる
-   - 通るのはこの形だけ（末尾の `?usp=…` などのクエリは可）。編集用URL（…/edit）、回答一覧（…/responses）、`/forms/` だけ、例示の「…」入りのURLは不正として扱う
-   - URLが空のあいだ、受付中はフォームのボタンを出さず「フォームでの受付は準備中です。LINEまたはお電話でお申し込みください。」と出す。あわせて上部・末尾のリンクは「お電話で申し込む方はこちら」、申込欄は「LINE・お電話の、どちらか一つ」に切り替わる
+1. **いまの状態を確かめる**（2026/12/15 時点）
+   - LP 本体の6ファイルとトップ導線の6ファイルは、コミット aabd27b（ブランチ `site/live-sync-20261214`）に入っている。ステージし直す必要はない
+     - LP 本体：`src/content/tarobo-lecture-0131.ts`／`src/app/events/tarobo-2027-01-31/page.tsx`／`tests/tarobo-lecture-0131.test.mjs`／`scripts/check-tarobo-lp-0131.mjs`／`scripts/render-tarobo-lp-0131.mjs`／`docs/tarobo-lp-0131-handoff.md`
+     - トップ導線：`src/app/page.tsx`／`src/app/sitemap.ts`／`src/app/components/FreeLectureFeature.tsx`／`src/app/components/Tarobo0131Feature.tsx`／`src/app/components/HideAfter.tsx`／`src/app/components/Phrases.tsx`
+   - 上の「改行の修正（2026/12/15）」は未コミット。コミットするときは自分の変更したファイルだけを1つずつステージし、`git add -A` やディレクトリごとのステージはしない
+   - **作業コピー（~/workspace/maekawa-lp-0131/site、ブランチ lp/tarobo-2027-01-31）からはコピーしない**。作業コピーの版のほうが古く（受付開始 12/18・フォームURL空のまま）、コピーすると今の内容が消える
+2. `src/content/tarobo-lecture-0131.ts` の `reservationFormUrl` には、Google フォームの回答用URL（`https://docs.google.com/forms/d/e/<ID>/viewform` の形）が**入力済み**。申込受付は 2026/12/14（月）0:00 から始まっている（`applicationOpensAt`）
+   - URLを差し替えるときに通るのはこの形だけ（末尾の `?usp=…` などのクエリは可）。編集用URL（…/edit）、回答一覧（…/responses）、`/forms/` だけ、例示の「…」入りのURLは不正として扱う
+   - 参考：URLが空だと、受付中はフォームのボタンを出さず「フォームでの受付は準備中です。LINEまたはお電話でお申し込みください。」と出し、上部・末尾のリンクは「お電話で申し込む方はこちら」、申込欄は「LINE・お電話の、どちらか一つ」に切り替わる
 3. `node scripts/check-tarobo-lp-0131.mjs` を実行する
-   - **通常の公開**：「結果: PASS」が必須
-   - **フォーム未入力のまま先行公開する場合**：FAIL が「回答用URLが未入力」の1件だけであることを確認し、**今宿さんがその状態（フォームは準備中の表示）を了承したときだけ**進める。それ以外の FAIL が1件でもあれば公開しない
+   - 「結果: PASS」が必須。FAIL が1件でもあれば公開しない
 4. `npm test` → 全件 pass を確認
 5. `npm run build:cloudflare`
    - **`deploy:cloudflare` は再ビルドしない**。直前のビルド結果をそのまま上げるので、必ずこの手順でビルドしてからにする
@@ -104,7 +115,7 @@
 ## その他
 
 - サイトマップには `sitemap.ts` の静的パスとして載せた（上記）。`public-events.ts` には足していない（`/events/[slug]` 用の一覧で、このページは専用の静的ルートのため）。テストで、sitemap の出力に `/events/tarobo-2027-01-31` がちょうど1件あることを確かめている
-- コミット・push・デプロイはしていない
+- LP 本体とトップ導線はコミット aabd27b に入っている（push 済みかどうか・デプロイの状況は、このメモでは確かめていない）。2026/12/15 の改行修正は未コミットで、デプロイもしていない
 
 ## 確認済み（2026/12/14 時点・この作業コピーで実施）
 

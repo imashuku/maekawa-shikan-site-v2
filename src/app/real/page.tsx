@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ParticipationQuestions from "../components/ParticipationQuestions";
+import Phrases, { Keep } from "../components/Phrases";
 import { getPublicEventByDate, getVenue, venueAddress } from "@/lib/public-events";
 import { getUpcomingRealSalon, realProgram, siteConfig } from "@/content/site";
 import { formatRealSessionTime, formatSessionDate, getNextRealSession, getUpcomingRealSessions } from "@/lib/salon-schedule";
@@ -65,12 +66,12 @@ export default function RealSalonPage() {
                   <p className="mb-2 text-sm font-bold text-ai">{session.title}</p>
                   <p className="font-serif text-xl font-bold">{formatSessionDate(session.isoDate)}</p>
                   <p className="mt-2 font-bold">{formatRealSessionTime(session)}</p>
-                  <p className="mt-3 text-sm text-sumi/75">会場：{session.venue ?? "調整中（近日公開）"}</p>
+                  <p className="mt-3 text-sm text-sumi/75">会場：<Keep text={session.venue ?? "調整中（近日公開）"} /></p>
                   {session.isoDate === "2026-10-28" && session.venue === "太子ホール" && <a href="#taishi-access" className="mt-3 inline-block text-sm font-bold text-ai underline underline-offset-4">会場へのアクセスを見る →</a>}
                   {session.feeYen !== undefined && <p className="mt-3 text-sm">参加費{session.feeYen.toLocaleString("ja-JP")}円{session.capacity !== undefined ? `／定員${session.capacity}名` : ""}</p>}
-                  {session.theme && <p className="mt-3 text-sm leading-7">{session.theme}</p>}
-                  {getVenue(session.venue) && <p className="mt-3 text-sm leading-7">{venueAddress(getVenue(session.venue)!)}</p>}
-                  {getPublicEventByDate("real", session.isoDate) && <Link href={`/events/${getPublicEventByDate("real", session.isoDate)!.slug}`} className="mt-4 inline-block text-sm font-bold text-ai underline underline-offset-4">この日の開催概要・参加方法 →</Link>}
+                  {session.theme && <p className="mt-3 text-sm leading-7"><Keep text={session.theme} /></p>}
+                  {getVenue(session.venue) && <p className="mt-3 text-sm leading-7"><Keep text={venueAddress(getVenue(session.venue)!)} /></p>}
+                  {getPublicEventByDate("real", session.isoDate) && <Link href={`/events/${getPublicEventByDate("real", session.isoDate)!.slug}`} className="mt-4 inline-block text-sm font-bold text-ai underline underline-offset-4">この日の開催概要・<span className="nobr underline underline-offset-4">参加方法 →</span></Link>}
                 </li>
               ))}
             </ul>
@@ -90,19 +91,19 @@ export default function RealSalonPage() {
             {nextSession.time && (
               <p className="mt-2 text-kinari/60">{nextSession.time}</p>
             )}
-            {nextSession.venue && <p className="mt-3 text-kinari">会場：{nextSession.venue}</p>}
-            {nextVenue && <p className="mt-2 text-sm leading-7 text-kinari/85">{venueAddress(nextVenue)}</p>}
+            {nextSession.venue && <p className="mt-3 text-kinari">会場：<Keep text={nextSession.venue} /></p>}
+            {nextVenue && <p className="mt-2 text-sm leading-7 text-kinari/85"><Keep text={venueAddress(nextVenue)} /></p>}
             {scheduled?.feeYen !== undefined && <p className="mt-3 font-bold text-kinari">参加費：{scheduled.feeYen.toLocaleString("ja-JP")}円</p>}
             <h2 className="mt-6 text-2xl font-bold text-kinari">
               {nextSession.title}
             </h2>
             {nextSession.theme && (
               <p className="mt-3 max-w-2xl font-serif text-lg font-bold leading-8 text-kinari md:text-xl">
-                {nextSession.theme}
+                <Keep text={nextSession.theme} />
               </p>
             )}
             <p className="mt-4 max-w-2xl leading-8 text-kinari/70">
-              {nextSession.note}
+              <Keep text={nextSession.note} />
             </p>
           </div>
           <div>
@@ -123,7 +124,7 @@ export default function RealSalonPage() {
               {nextSession.cta.label}
             </Link>
           )}
-          <p className="mt-4 text-sm leading-7 text-kinari/80">LINEが開かない場合は、公式LINEのトークで「{nextSession.date} {scheduled?.registrationViaLine ? "参加します" : "参加希望"}」とお送りください。{scheduled?.registrationViaLine ? "お名前・参加人数を添えてお送りください。運営からの返信をもって参加確定となります。" : "お申し込み後は、運営からの返信をご確認ください。"}</p>
+          <p className="mt-4 text-sm leading-7 text-kinari/80">LINEが開かない場合は、公式LINEのトークで「{nextSession.date} {scheduled?.registrationViaLine ? "参加します" : "参加希望"}」とお送りください。<Keep text={scheduled?.registrationViaLine ? "お名前・参加人数を添えてお送りください。運営からの返信をもって参加確定となります。" : "お申し込み後は、運営からの返信をご確認ください。"} /></p>
           <a href={siteConfig.urls.line} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-kinari underline underline-offset-4">公式LINEを開く（PCではQRコード）</a>
           </div>
         </div>
@@ -133,9 +134,9 @@ export default function RealSalonPage() {
         <section id="taishi-access" aria-labelledby="taishi-access-heading" className="scroll-mt-24 border-b border-sumi/15 bg-paper py-16">
           <div className="mx-auto max-w-6xl px-5">
             <p className="text-xs font-bold tracking-[0.24em] text-kokihi">ACCESS</p>
-            <h2 id="taishi-access-heading" className="mt-4 text-3xl font-bold">10月28日の会場：太子ホール</h2>
+            <h2 id="taishi-access-heading" className="mt-4 text-3xl font-bold"><Phrases parts={["10月28日の会場：", "太子ホール"]} /></h2>
             <p className="mt-4 leading-8 text-sumi/75">今回は初めての会場です。SATSUKI-ROとは会場が異なりますので、お間違えのないようお越しください。</p>
-            <p className="mt-4 font-bold leading-7">〒527-0029 滋賀県東近江市八日市町12-12</p>
+            <p className="mt-4 font-bold leading-7">〒527-0029 滋賀県東近江市<span className="nobr">八日市町12-12</span></p>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               <div className="border border-sumi/15 bg-white p-6">
                 <h3 className="text-xl font-bold">電車・徒歩でお越しの方</h3>
@@ -204,7 +205,7 @@ export default function RealSalonPage() {
 
       <section className="border-b border-sumi/15 px-5 py-12">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-2xl font-bold">初めての友人を誘うなら、太郎坊へ。</h2>
+          <h2 className="text-2xl font-bold"><Phrases text="初めての友人を誘うなら、太郎坊へ。" /></h2>
           <p className="mt-4 leading-8">無料の太郎坊講座で一緒に体験し、気に入ったら次のリアル講座へ。歴史に詳しくなくても参加できます。</p>
           <Link href="/tarobo#share" className="mt-5 inline-block font-bold text-ai underline underline-offset-4">太郎坊の案内と友人に送る紹介文を見る →</Link>
         </div>
@@ -215,7 +216,7 @@ export default function RealSalonPage() {
             FOR FIRST-TIME GUESTS
           </p>
           <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-            表層編を受けていなくても大丈夫です。
+            <Phrases parts={["表層編を", "受けていなくても", "大丈夫です。"]} />
           </h2>
           <p className="mt-6 leading-8 text-sumi/75">
             深層編の冒頭に、表層編の要点を10〜15分で共有します。分からない言葉や背景は、

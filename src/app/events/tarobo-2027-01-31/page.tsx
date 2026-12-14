@@ -63,6 +63,12 @@ function Phrases({ text }: { text: string }) {
   return <>{nodes}</>;
 }
 
+/** 「（昼／夜／両方）」の選択肢を1つの塊にする（「（昼／夜／」「両方）」のように括弧の途中で折れないように）。文言は変えない */
+const partChoice = "（昼／夜／両方）";
+function KeepChoice({ text }: { text: string }) {
+  return <>{text.split(partChoice).flatMap((part, i) => i === 0 ? [part] : [<span key={i} className="inline-block whitespace-nowrap">{partChoice}</span>, part])}</>;
+}
+
 const textLink = "font-bold text-ai underline underline-offset-4";
 /** 文中ではない独立したリンク。スマホで押しやすいよう高さ48px以上にする */
 const standaloneLink = `inline-flex min-h-12 items-center ${textLink}`;
@@ -86,7 +92,7 @@ function ApplyLead({ state, showForm }: { state: ApplicationState; showForm: boo
   return (
     <div className="mt-8">
       <LineButton />
-      <p className="mt-4 leading-8">{copy.lineLead}</p>
+      <p className="mt-4 leading-8"><KeepChoice text={copy.lineLead} /></p>
       <p className="mt-2 leading-8">{copy.usageLinkBefore}<a href="#apply" className={textLink}>{copy.usageLinkLabel}</a>{copy.usageLinkAfter}</p>
       <p className="mt-2"><a href="#no-line" className={standaloneLink}>{getApplyCopy(showForm).noLineLink} ↓</a></p>
     </div>
@@ -155,7 +161,7 @@ export default function TaroboLecture0131Page() {
           </table>
           <p className="mt-5 leading-8">{lecture.everyone}</p>
           <p className="mt-5 leading-8">会場は{venue.name}です。<br />{venueAddress}</p>
-          <p className="mt-5 leading-8">{copy.freeNotice}<br /><strong>{copy.closesNotice}</strong></p>
+          <p className="mt-5 leading-8">{copy.freeNotice}<br /><strong>{copy.closesNotice.split(lecture.closesLabel).flatMap((part, i) => i === 0 ? [part] : [<span key={i} className="inline-block whitespace-nowrap">{lecture.closesLabel}</span>, part])}</strong></p>
         </section>
 
         {/* この講演会について */}
@@ -185,10 +191,10 @@ export default function TaroboLecture0131Page() {
                   <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-kokihi font-serif text-lg text-white">{index + 1}</span>
                   <div className="min-w-0 flex-1">
                     {index === 0 && <div className="mb-4"><LineButton /></div>}
-                    <p className="leading-8">{step}</p>
+                    <p className="leading-8"><KeepChoice text={step} /></p>
                     {index === 1 && (
                       <blockquote className="mt-4 border border-sumi/15 bg-white px-5 py-4 leading-8">
-                        {copy.lineMessageExample.map((line) => <span key={line} className="block">{line}</span>)}
+                        {copy.lineMessageExample.map((line) => <span key={line} className="block"><KeepChoice text={line} /></span>)}
                       </blockquote>
                     )}
                   </div>
@@ -213,7 +219,7 @@ export default function TaroboLecture0131Page() {
                   <a href={phoneHref} className={`${secondaryButton} flex-col gap-1 sm:flex-row sm:gap-3`}>
                     <span>{copy.phoneButton}</span><span className="whitespace-nowrap text-xl tracking-wide">{phoneDisplay}</span>
                   </a>
-                  <p className="mt-4 leading-8">{copy.phoneText}</p>
+                  <p className="mt-4 leading-8"><KeepChoice text={copy.phoneText} /></p>
                 </li>}
               </ul>
             </section>

@@ -3,6 +3,7 @@ import { siteConfig } from "@/content/site";
 import SectionHeading from "./SectionHeading";
 import Image from "./OptimizedImage";
 import YouTubeVideo from "./YouTubeVideo";
+import Phrases from "./Phrases";
 
 export default function FreeExperience() {
   return (
@@ -24,7 +25,7 @@ export default function FreeExperience() {
           </div>
           <div className="border-t-4 border-ai bg-paper p-7 md:p-8">
             <p className="text-xs font-bold tracking-[0.2em] text-ai">READ</p>
-            <h3 className="mt-4 text-2xl font-bold">文章から、静かに読む。</h3>
+            <h3 className="mt-4 text-2xl font-bold"><Phrases text="文章から、静かに読む。" /></h3>
             <p className="mt-4 text-sm leading-7 text-sumi/75">
               現地で出会った痕跡や、教科書の余白にある物語をnoteで紹介しています。
             </p>

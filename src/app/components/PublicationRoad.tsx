@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Phrases from "./Phrases";
 
 export default function PublicationRoad() {
   return (
@@ -15,9 +16,9 @@ export default function PublicationRoad() {
         </div>
         <div>
           <h2 className="text-3xl font-bold leading-snug text-kinari md:text-5xl">
-            サロンで生まれた問いを、
+            <Phrases parts={["サロンで", "生まれた", "問いを、"]} />
             <br />
-            2027年春、一冊の本へ。
+            <Phrases parts={["2027年春、", "一冊の本へ。"]} />
           </h2>
           <p className="mt-7 max-w-2xl leading-8 text-kinari/70">
             長年の現地探究と、参加者との対話から生まれた物語をまとめています。

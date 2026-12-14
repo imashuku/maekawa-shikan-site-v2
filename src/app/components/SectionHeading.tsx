@@ -1,3 +1,5 @@
+import Phrases from "./Phrases";
+
 export default function SectionHeading({
   eyebrow,
   title,
@@ -21,7 +23,7 @@ export default function SectionHeading({
         {eyebrow}
       </p>
       <h2 className="mt-4 text-3xl font-bold leading-snug md:text-5xl">
-        {title}
+        <Phrases text={title} />
       </h2>
       {lead ? (
         <p className="mt-5 leading-8 text-sumi/75 md:text-lg">{lead}</p>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { salonChoices } from "@/content/site";
+import Phrases from "./Phrases";
 
 /** 講座選びの入口。ヒーローの価値訴求とは役割を分ける。 */
 export default function SalonParticipationChoices() {
@@ -7,7 +8,7 @@ export default function SalonParticipationChoices() {
     <section className="py-12 md:py-16" aria-labelledby="lecture-options-title">
       <div className="mx-auto max-w-6xl px-5">
         <h2 id="lecture-options-title" className="font-serif text-3xl font-bold leading-snug md:text-4xl">
-          参加できる講座・講演会
+          <Phrases parts={["参加できる", "講座・講演会"]} />
         </h2>
         <p className="mt-4 text-base leading-7 text-sumi/80">
           ご自宅から、または会場で。参加しやすい講座をお選びください。無料の講演会もご紹介しています。
