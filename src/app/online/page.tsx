@@ -1,4 +1,7 @@
 import Link from "next/link";
+import ParticipationQuestions from "../components/ParticipationQuestions";
+import Image from "../components/OptimizedImage";
+import YouTubeVideo from "../components/YouTubeVideo";
 import {
   getUpcomingOnlineSalon,
   onlineCurriculum,
@@ -9,7 +12,7 @@ import { buildMetadata } from "@/lib/metadata";
 export const metadata = buildMetadata({
   title: "オンラインサロン｜近江にみちびかれて",
   description:
-    "全国から参加できるオンライン歴史ラウンジ。全10回パスは全回、単発は参加回のアーカイブを視聴できます。",
+    "全国から参加できるオンライン歴史ラウンジ。過去のアーカイブも1回1,500円で選んで単発購入できます。全10回パスは全回のアーカイブが対象です。",
   path: "/online",
 });
 
@@ -40,7 +43,7 @@ export default function OnlineSalonPage() {
           <div className="mt-10 grid gap-px border border-sumi/15 bg-sumi/15 sm:grid-cols-3">
             {[
               ["参加", "開催途中からいつでも"],
-              ["視聴", "パスは全回／単発は参加回"],
+              ["視聴", "パスは全回／単発は選んだ回"],
               ["形式", "Zoom／毎月第2木曜"],
             ].map(([label, value]) => (
               <div key={label} className="bg-white p-6">
@@ -56,15 +59,9 @@ export default function OnlineSalonPage() {
 
       <section className="py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="relative aspect-video overflow-hidden bg-sumi-dark shadow-xl">
-            <iframe
-              className="absolute inset-0 h-full w-full"
-              src={siteConfig.urls.youtubeEmbed}
-              title="オンライン歴史ラウンジ「近江にみちびかれて」への招待"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
+          <YouTubeVideo embedUrl={siteConfig.urls.youtubeEmbed} title="オンライン歴史ラウンジ「近江にみちびかれて」への招待">
+            <Image src="/video-invitation.webp" alt="" fill sizes="(min-width: 1024px) 610px, 100vw" className="object-cover" />
+          </YouTubeVideo>
           <aside className="border-t-4 border-kokihi bg-paper p-7 md:p-9">
             <p className="text-xs font-bold tracking-[0.2em] text-kokihi">
               {nextSession ? "NEXT SESSION" : "ARCHIVE"}
@@ -102,12 +99,10 @@ export default function OnlineSalonPage() {
                 全10回パスで参加する
               </a>
               <a
-                href={siteConfig.urls.onlineSingle}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#single-purchase"
                 className="border border-sumi px-6 py-3 text-center font-bold"
               >
-                単発で試す
+                単発で参加・視聴する
               </a>
             </div>
           </aside>
@@ -122,6 +117,12 @@ export default function OnlineSalonPage() {
           <h2 className="mt-4 text-3xl font-bold md:text-5xl">
             全10回のものがたり
           </h2>
+          <p className="mt-5 leading-8 text-sumi/75">
+            過去の回も、気になるものがたりを1回ずつ購入できます。
+            <a href="#single-purchase" className="ml-2 underline underline-offset-4">
+              単発購入の方法を見る
+            </a>
+          </p>
           <ol className="mt-12 border-t border-sumi/15">
             {onlineCurriculum.map((session, index) => (
               <li
@@ -144,35 +145,44 @@ export default function OnlineSalonPage() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section id="single-purchase" aria-labelledby="single-purchase-title" className="scroll-mt-24 py-20 md:py-28">
         <div className="mx-auto max-w-4xl px-5 text-center">
           <p className="text-xs font-bold tracking-[0.24em] text-kokihi">
-            JOIN ANYTIME
+            SINGLE TICKET
           </p>
-          <h2 className="mt-4 text-3xl font-bold md:text-5xl">
-            いまから、第1回へ戻れます。
+          <h2 id="single-purchase-title" className="mt-4 text-3xl font-bold leading-tight md:text-5xl">
+            見たい回を、1回ずつ。
           </h2>
           <p className="mx-auto mt-6 max-w-2xl leading-8 text-sumi/70">
-            全10回パスは全回のアーカイブ見放題。単発参加は参加した回のアーカイブをご覧いただけます。
+            過去のアーカイブも、これから開催する回も、1回1,500円。
+            購入画面で第1回〜第10回から、視聴したい回を1つ選んでお申し込みください。
           </p>
+          <ol className="mx-auto mt-8 max-w-2xl space-y-4 border-y border-sumi/15 py-6 text-left text-sm leading-7 text-sumi/80">
+            <li><strong>1. 購入する回を選ぶ</strong><br />決済画面の「購入する回」で、回数と講座名を確認してください。複数回をご希望の場合は、1回ずつご購入ください。</li>
+            <li><strong>2. メールアドレスを入力して決済する</strong><br />このアドレスに視聴URLをお送りします。単発購入にYOORの会員登録は不要です。</li>
+            <li><strong>3. 運営からのメールで視聴する</strong><br />過去の回はアーカイブの視聴URLを個別にご案内します。開催前の回は、ライブ参加情報と、アーカイブ公開後に視聴URLをお送りします。</li>
+          </ol>
           <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-            <a
-              href={siteConfig.urls.onlinePass}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-kokihi px-8 py-4 font-bold text-white"
-            >
-              全10回パスで参加する
-            </a>
             <a
               href={siteConfig.urls.onlineSingle}
               target="_blank"
               rel="noopener noreferrer"
+              className="bg-kokihi px-8 py-4 font-bold text-white"
+            >
+              回を選んで単発購入する（1,500円）
+            </a>
+            <a
+              href={siteConfig.urls.onlinePass}
+              target="_blank"
+              rel="noopener noreferrer"
               className="border border-sumi px-8 py-4 font-bold"
             >
-              単発で試す
+              全10回パスで参加する
             </a>
           </div>
+          <p className="mt-5 text-sm leading-7 text-sumi/70">
+            単発購入は選んだ1回のアーカイブが対象です。全10回パスは12,000円で全回のアーカイブをご覧いただけます。
+          </p>
           <Link
             href="/tarobo"
             className="mt-8 inline-flex border-b border-sumi/40 pb-1 text-sm"
@@ -181,6 +191,7 @@ export default function OnlineSalonPage() {
           </Link>
         </div>
       </section>
+      <ParticipationQuestions kind="online" />
     </>
   );
 }

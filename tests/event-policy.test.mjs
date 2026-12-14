@@ -49,7 +49,16 @@ test("満席の日付は受付中に含めず、満席一覧に返す", () => {
 
 test("日程告知だけの回はWeb申込を開かない", () => {
   const now = new Date("2026-10-01T00:00:00+09:00");
-  for (const date of ["2026-10-28", "2026-11-26", "2026-12-23"]) {
+  for (const date of [
+    "2026-10-28",
+    "2026-11-26",
+    "2026-12-23",
+    "2027-01-28",
+    "2027-02-25",
+    "2027-03-25",
+    "2027-04-29",
+    "2027-05-27",
+  ]) {
     assert.equal(getRegistrationState(date, now), "draft");
   }
   assert.deepEqual(listOpenRegistrationDates(now), []);

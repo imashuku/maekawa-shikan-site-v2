@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { activities } from "@/content/activities";
+import { formatSessionDate } from "@/lib/salon-schedule";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
@@ -8,31 +10,10 @@ export const metadata = buildMetadata({
   path: "/activities",
 });
 
-// 活動報告データ
-const activities = [
-  {
-    id: "php-tsudoi-131",
-    date: "2026年1月31日",
-    title: "第131回「PHPの集い」講演",
-    location: "能登川コミュニティーセンター",
-    organizer: "PHPはーとふる滋賀・きぬがさ",
-    theme: "あなたの知らない日本の原点、歴史が動いた舞台は東近江市にあった",
-    description:
-      "東近江市の自然・歴史・文化資源について「前川史観」として系統立てて語りました。2億年前から現代へと続く壮大な物語の中で、なぜこの土地が日本史の重要な舞台であり続けたのかを解き明かしました。",
-    topics: [
-      '東近江の地層の特異さの理由とは？2億年前の赤道から',
-      "太郎坊山を生んだ「1.5億年前の巨大カルデラ」とは？",
-      "日本最古級の定住集落はなぜこの地に生まれたのか？",
-      "万葉集に詠まれた「近江」の知られざる黄金時代",
-      "聖徳太子が東近江に残した足跡とは？",
-      "あの三井財閥のルーツが東近江にある理由",
-    ],
-  },
-];
 
 export default function ActivitiesPage() {
   return (
-    <main className="min-h-screen bg-kinari">
+    <div className="min-h-screen bg-kinari">
       {/* Page Title */}
       <section className="pt-12 md:pt-20 pb-12 md:pb-16 px-5 md:px-6">
         <div className="max-w-4xl mx-auto text-center">
@@ -56,7 +37,8 @@ export default function ActivitiesPage() {
           {activities.map((activity, index) => (
             <article
               key={activity.id}
-              className="bg-white p-6 md:p-12 shadow-lg border border-sumi/10 relative"
+              id={activity.id}
+              className="scroll-mt-24 bg-white p-6 md:p-12 shadow-lg border border-sumi/10 relative"
             >
               {/* Corner Decorations */}
               <div className="absolute -top-3 -left-3 w-6 h-6 border-l-2 border-t-2 border-kokihi"></div>
@@ -71,16 +53,16 @@ export default function ActivitiesPage() {
               <div className="flex flex-wrap gap-4 mb-4 text-sm text-sumi/70 font-serif">
                 <span className="flex items-center gap-2">
                   <span className="w-4 h-4 inline-block bg-kokihi/10 rounded-full"></span>
-                  {activity.date}
+                  {formatSessionDate(activity.isoDate)}
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="w-4 h-4 inline-block bg-sumi/10 rounded-full"></span>
                   {activity.location}
                 </span>
-                <span className="flex items-center gap-2">
+                {activity.organizer ? <span className="flex items-center gap-2">
                   <span className="w-4 h-4 inline-block bg-sumi/10 rounded-full"></span>
                   主催：{activity.organizer}
-                </span>
+                </span> : null}
               </div>
 
               {/* Title */}
@@ -100,6 +82,8 @@ export default function ActivitiesPage() {
               <p className="text-sumi text-sm md:text-base leading-relaxed md:leading-loose mb-8">
                 {activity.description}
               </p>
+
+              {activity.href ? <Link href={activity.href} className="mb-8 inline-block font-bold text-ai underline underline-offset-4">講演の開催報告を見る →</Link> : null}
 
               {/* Topics */}
               <div>
@@ -145,49 +129,6 @@ export default function ActivitiesPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="w-full bg-sumi-dark text-kinari pt-16 pb-8">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 border-t border-kinari/20 pt-8">
-            <Link
-              href="/"
-              className="text-xl font-serif font-bold hover:text-kokihi transition-colors"
-            >
-              それはまことですか
-            </Link>
-            <nav className="flex gap-6 text-sm font-serif opacity-60">
-              <Link
-                href="/#stories"
-                className="hover:text-kokihi transition-colors"
-              >
-                歴史の断片
-              </Link>
-              <Link
-                href="/activities"
-                className="hover:text-kokihi transition-colors"
-              >
-                活動報告
-              </Link>
-              <Link
-                href="/support"
-                className="hover:text-kokihi transition-colors"
-              >
-                書籍化プロジェクト
-              </Link>
-              <Link
-                href="/contact"
-                className="hover:text-kokihi transition-colors"
-              >
-                お問い合わせ
-              </Link>
-            </nav>
-          </div>
-          <div className="text-center text-xs opacity-40 font-serif mt-8">
-            &copy; {new Date().getFullYear()} Sore wa Makoto desu ka Production Team.
-            All Rights Reserved.
-          </div>
-        </div>
-      </footer>
-    </main>
+    </div>
   );
 }

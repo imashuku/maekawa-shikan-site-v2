@@ -15,6 +15,18 @@ export const siteConfig = {
   tagline: "語られなかった歴史に、近江から光を当てる。",
   description:
     "前川真司が近江から日本史を読み解く「前川史観」の公式サイト。オンラインとリアル、二つのサロンにいつからでも参加できます。",
+  // 運営情報の正本。会社情報は https://www.step-out.jp/legal とLINE申請情報、
+  // メール窓口はプロジェクトの docs/mail-gmail-setup.md に基づく。
+  operator: {
+    name: "ステップアウトマーケティング合同会社",
+    representative: "今宿 裕昭",
+    postalCode: "527-0091",
+    address: "滋賀県東近江市小脇町1972番地",
+    email: "info@maekawashikan.jp",
+    phone: "080-3204-0317",
+    phoneHref: "tel:08032040317",
+    website: "https://www.step-out.jp/",
+  },
   urls: {
     line: "https://lin.ee/KY9xx1E",
     lineParticipation: "https://line.me/R/oaMessage/%40918kbaia/?%E5%8F%82%E5%8A%A0",
@@ -28,7 +40,10 @@ export const siteConfig = {
 export const salonChoices = [
   {
     key: "online",
-    eyebrow: "ONLINE SALON",
+    eyebrow: "オンライン講座",
+    participationTitle: "自宅から参加する",
+    participationMethod: "Zoomで受講",
+    linkLabel: "オンライン講座を見る",
     title: "近江にみちびかれて",
     summary: "オンライン歴史ラウンジ。身近な土地の歴史を、自宅から深く学びたい方へ。",
     availability: "自宅から深く学ぶ｜気になる回だけでも",
@@ -36,11 +51,14 @@ export const salonChoices = [
   },
   {
     key: "real",
-    eyebrow: "REAL SALON",
-    title: "近江の歴史を語る会",
+    eyebrow: "会場講座",
+    participationTitle: "会場で参加する",
+    participationMethod: "会場で講演・対話",
+    linkLabel: "会場講座の日程を見る",
+    title: "近江をひもとく",
     summary: "近江で同じ場を囲み、前川真司と対話しながら読み解きます。",
     availability: "同じ場で学び、問いを交わす｜初参加も歓迎",
-    href: "/real",
+    href: "/real#schedule",
   },
 ] as const;
 
@@ -57,13 +75,13 @@ export type SalonCard = {
 };
 
 export function realLineRegistrationUrl(isoDate: string): string {
-  return `https://line.me/R/oaMessage/%40918kbaia/?${encodeURIComponent(`${formatSessionDate(isoDate)}のリアル講座に参加します。`)}`;
+  return `https://line.me/R/oaMessage/%40918kbaia/?${encodeURIComponent(`${formatSessionDate(isoDate)}の「近江をひもとく」に申し込みます。\nお名前：\n参加人数：`)}`;
 }
 
 const onlineSalon = {
   format: "オンライン",
   time: "19:00–21:00",
-  note: "近江の歴史を自宅から深く学びたい方へ。全10回パスは全回、単発参加はその回のアーカイブをご覧いただけます。",
+  note: "近江の歴史を自宅から深く学びたい方へ。全10回パスは全回、単発購入は選んだ回のアーカイブが対象です。過去の回も1回ずつ購入できます。",
   cta: { label: "詳細を見る", href: "/online", external: false },
 } as const;
 

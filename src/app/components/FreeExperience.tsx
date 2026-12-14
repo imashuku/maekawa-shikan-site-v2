@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 import SectionHeading from "./SectionHeading";
+import Image from "./OptimizedImage";
+import YouTubeVideo from "./YouTubeVideo";
 
 export default function FreeExperience() {
   return (
@@ -13,15 +15,9 @@ export default function FreeExperience() {
         />
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.45fr_0.75fr]">
           <div>
-            <div className="relative aspect-video overflow-hidden bg-sumi-dark shadow-xl">
-              <iframe
-                className="absolute inset-0 h-full w-full"
-                src={siteConfig.urls.youtubeEmbed}
-                title="前川史観 オンライン歴史ラウンジへの招待動画"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
+            <YouTubeVideo embedUrl={siteConfig.urls.youtubeEmbed} title="前川史観 オンライン歴史ラウンジへの招待動画">
+              <Image src="/video-invitation.webp" alt="" fill sizes="(min-width: 1024px) 715px, 100vw" className="object-cover" />
+            </YouTubeVideo>
             <p className="mt-4 text-sm leading-7 text-sumi/70">
               オンライン歴史ラウンジ「近江にみちびかれて」への招待動画
             </p>

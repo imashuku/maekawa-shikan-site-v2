@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/metadata";
 export const metadata = buildMetadata({
   title: "出版への道",
   description:
-    "前川史観を書籍として届ける出版プロジェクト。サロンでの問いと対話を重ねながら、来春に向けて準備を進めています。",
+    "前川史観を書籍として届ける出版プロジェクト。サロンでの問いと対話を重ねながら、2027年春に向けて準備を進めています。",
   path: "/publication",
 });
 
@@ -25,7 +25,7 @@ const stages = [
   {
     number: "03",
     title: "一冊の本として手渡す",
-    body: "初めて近江を知る人にも届く形へ整え、来春の出版を目指します。",
+    body: "初めて近江を知る人にも届く形へ整え、2027年春の出版を目指します。",
     state: "次の節目",
   },
 ] as const;
@@ -45,7 +45,7 @@ export default function PublicationPage() {
           </h1>
           <p className="mt-8 max-w-3xl leading-8 text-kinari/70 md:text-lg">
             前川史観は、前川真司が一人で語って終わるものではありません。
-            現地で見つけ、サロンで問い、参加者と混ぜ直した物語を、来春に向けて本にしていきます。
+            現地で見つけ、サロンで問い、参加者と混ぜ直した物語を、2027年春に向けて本にしていきます。
           </p>
         </div>
       </section>

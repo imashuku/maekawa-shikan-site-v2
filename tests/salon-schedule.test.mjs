@@ -5,6 +5,8 @@ import {
   formatSessionDate,
   formatRealSessionTime,
   getNextOnlineSession,
+  getNextTaroboNight,
+  getUpcomingTaroboNights,
   getNextRealSession,
   getUpcomingRealSessions,
   onlineSessions,
@@ -87,7 +89,11 @@ test("リアルは日程を使い切ると null（＝サイトは「調整中」
     getNextRealSession(new Date("2026-09-30T23:59:59+09:00"))?.isoDate,
     "2026-09-30",
   );
-  assert.equal(getNextRealSession(new Date("2026-12-24T00:00:00+09:00")), null);
+  assert.equal(
+    getNextRealSession(new Date("2026-12-24T00:00:00+09:00"))?.isoDate,
+    "2027-01-28",
+  );
+  assert.equal(getNextRealSession(new Date("2027-05-28T00:00:00+09:00")), null);
 });
 
 test("開催後は次の予定に切り替わり、終了済みの日程は一覧に残らない", () => {
@@ -99,16 +105,23 @@ test("開催後は次の予定に切り替わり、終了済みの日程は一�
     assert.equal(getNextRealSession(new Date(now))?.isoDate, expected);
     assert.equal(getUpcomingRealSessions(new Date(now))[0]?.isoDate, expected);
   }
-  assert.equal(getUpcomingRealSessions(new Date("2026-09-30T15:00:00Z")).length, 3);
+  assert.equal(getUpcomingRealSessions(new Date("2026-09-30T15:00:00Z")).length, 8);
 });
 
-test("確定した終了時刻を表示し、未確定の回は開始時刻だけにする", () => {
+test("確認した終了時刻・参加費を次回以降の講座へ表示する", () => {
   const next = getNextRealSession(new Date("2026-10-01T00:00:00+09:00"));
   assert.equal(formatRealSessionTime(next), "18:30〜21:00");
   const november = getNextRealSession(new Date("2026-10-29T00:00:00+09:00"));
-  assert.equal(formatRealSessionTime(november), "18:30〜");
-  assert.equal(next.venue, undefined);
-  assert.equal(next.capacity, undefined);
+  for (const session of getUpcomingRealSessions(new Date("2026-11-07T00:00:00+09:00"))) {
+    if (session.isoDate !== "2026-11-26" && session.isoDate !== "2026-12-23") {
+      continue;
+    }
+    assert.equal(formatRealSessionTime(session), "18:30〜21:00");
+    assert.equal(session.feeYen, 2000);
+    assert.equal(session.title, "近江をひもとく｜深層編");
+  }
+  assert.equal(next.venue, "太子ホール");
+  assert.equal(next.capacity, 50);
   assert.notEqual(next.registrationViaLine, true);
   assert.equal(november.venue, "SATSUKI-RO");
   assert.equal(formatRealSessionTime(realSessions[0]), "18:30〜20:30");
@@ -120,4 +133,17 @@ test("リアルの日程と申込受付の日付がずれていない", () => {
     Object.keys(REAL_EVENT_POLICIES).sort(),
     "salon-schedule の realSessions と event-policy の REAL_EVENT_POLICIES を揃えること",
   );
+});
+
+
+test("太郎坊は開催翌日から次の夜へ切り替わり、過去の夜を募集しない", () => {
+  assert.equal(getNextTaroboNight(new Date("2026-10-18T23:59:59+09:00"))?.number, "第一夜");
+  assert.equal(getNextTaroboNight(new Date("2026-10-18T15:00:00Z"))?.number, "第二夜");
+  assert.deepEqual(getUpcomingTaroboNights(new Date("2026-11-09T00:00:00+09:00")).map((night) => night.isoDate), ["2026-11-28"]);
+});
+
+test("太郎坊の最終夜が過ぎたら次回と紹介文の対象がなくなる", () => {
+  assert.equal(getNextTaroboNight(new Date("2026-11-28T23:59:59+09:00"))?.number, "第三夜");
+  assert.equal(getNextTaroboNight(new Date("2026-11-28T15:00:00Z")), null);
+  assert.deepEqual(getUpcomingTaroboNights(new Date("2026-11-29T00:00:00+09:00")), []);
 });

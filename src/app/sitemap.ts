@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/metadata";
 import { stories } from "@/lib/stories";
+import { publicEvents } from "@/lib/public-events";
+import { pagePath as tarobo0131Path } from "@/content/tarobo-lecture-0131";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-07-30T00:00:00+09:00");
   const staticPaths = [
     "",
     "/online",
@@ -12,17 +13,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/publication",
     "/activities",
     "/tarobo",
+    "/notogawa",
+    // 1/31 総集編は publicEvents（/events/[slug]）ではなく専用の静的ルート
+    tarobo0131Path,
     "/contact",
   ];
 
   return [
     ...staticPaths.map((path) => ({
       url: `${SITE_URL}${path}`,
-      lastModified,
     })),
     ...stories.map((story) => ({
       url: `${SITE_URL}/story/${story.slug}`,
-      lastModified,
+      lastModified: story.updatedAt,
+    })),
+    ...publicEvents.map((event) => ({
+      url: `${SITE_URL}/events/${event.slug}`,
     })),
   ];
 }

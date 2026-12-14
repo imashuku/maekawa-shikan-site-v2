@@ -12,10 +12,10 @@ export default function UpcomingSalonGrid() {
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeading
           eyebrow="NEXT SESSIONS"
-          title="次の一歩を、選ぶ。"
+          title="次回の講座・開催日程"
           lead="途中からでも大丈夫です。今の関心と、参加しやすい方法で選んでください。"
         />
-        <p className="mt-6 text-sm leading-7 text-sumi/75">2026/09/30（水）の講座は終了しました。ご参加ありがとうございました。<Link href="/real#recap" className="ml-2 underline underline-offset-4">開催後のご案内を見る →</Link></p>
+        <p className="mt-6 text-sm leading-7 text-sumi/75">2026/10/28（水）の講座は終了しました。ご参加ありがとうございました。<Link href="/real#recap" className="ml-2 underline underline-offset-4">開催後のご案内を見る →</Link></p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {salons.map((salon) => (
             <article
@@ -24,7 +24,7 @@ export default function UpcomingSalonGrid() {
             >
               <div className="flex items-center justify-between border-b border-sumi/10 pb-5">
                 <span className="text-xs font-bold tracking-[0.2em] text-kokihi">
-                  {salon.format}
+                  {salon.format === "オンライン" ? "オンラインで参加" : "会場で参加"}
                 </span>
                 {salon.time && (
                   <span className="text-sm text-sumi/70">{salon.time}</span>

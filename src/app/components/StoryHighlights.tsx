@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./OptimizedImage";
 import Link from "next/link";
 import { stories } from "@/lib/stories";
 import SectionHeading from "./SectionHeading";
