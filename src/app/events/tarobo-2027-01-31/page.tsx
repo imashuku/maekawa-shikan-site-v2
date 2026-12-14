@@ -63,10 +63,28 @@ function Phrases({ text }: { text: string }) {
   return <>{nodes}</>;
 }
 
-/** 「（昼／夜／両方）」の選択肢を1つの塊にする（「（昼／夜／」「両方）」のように括弧の途中で折れないように）。文言は変えない */
+/**
+ * 申し込みの定型句をひと塊にする（B9/K1）。文言は変えない。
+ * - 「（昼／夜／両方）」: 括弧の途中（「（昼／夜／」「両方）」）で折れないよう nowrap の塊
+ * - 「ご希望の部」「参加の部と人数」「昼の部」「夜の部」: 「の」と「部」の間で折れないよう .nobr（inline-block）の塊
+ * - 「ご希望の部（昼／夜／両方）」: 全体を .nobr の塊にし、その中を「ご希望の部」と「（昼／夜／両方）」の2塊にする。
+ *   行に収まれば一塊のまま送り、行より長い狭い幅でだけ2塊の間で折れる（はみ出さない）。
+ */
 const partChoice = "（昼／夜／両方）";
+const partLabel = "ご希望の部";
+const KEEP_CHOICE_RE = new RegExp(`(${partLabel}${partChoice}|${partChoice}|参加の部と人数|${partLabel}|昼の部|夜の部)`);
+function choiceSpan(key: string | number) {
+  return <span key={key} className="inline-block whitespace-nowrap">{partChoice}</span>;
+}
 function KeepChoice({ text }: { text: string }) {
-  return <>{text.split(partChoice).flatMap((part, i) => i === 0 ? [part] : [<span key={i} className="inline-block whitespace-nowrap">{partChoice}</span>, part])}</>;
+  return <>{text.split(KEEP_CHOICE_RE).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (part === partChoice) return choiceSpan(i);
+    if (part === partLabel + partChoice) {
+      return <span key={i} className="nobr"><span className="nobr">{partLabel}</span><wbr />{choiceSpan("c")}</span>;
+    }
+    return <span key={i} className="nobr">{part}</span>;
+  })}</>;
 }
 
 const textLink = "font-bold text-ai underline underline-offset-4";
@@ -168,7 +186,7 @@ export default function TaroboLecture0131Page() {
         <section aria-labelledby="about-title" className="mt-14">
           <h2 id="about-title" className={`${headingWrap} text-3xl font-bold text-sumi-dark`}>この講演会について</h2>
           <p className="mt-5 leading-8">{lecture.about}</p>
-          <p className="mt-4 leading-8">{lecture.sameContent}</p>
+          <p className="mt-4 leading-8"><KeepChoice text={lecture.sameContent} /></p>
           <div className="mt-8 flex items-center gap-5 border-y border-sumi/15 py-6">
             <Image src="/profile.png" alt="前川真司" width={80} height={100} sizes="80px" className="h-24 w-20 object-cover" />
             <div><p className="text-sm text-sumi/80">語り手</p><Link href="/profile" className={standaloneLink}>前川真司のプロフィール</Link></div>
@@ -183,7 +201,7 @@ export default function TaroboLecture0131Page() {
           {state === "closed" && blocks.phoneLinks && <p className="mt-4 leading-8">{copy.closedPhoneBefore}<PhoneLink />{copy.closedPhoneAfter}</p>}
           {blocks.lineButton && <>
             <p className="mt-5 leading-8">{applyCopy.oneMethod}</p>
-            <p className="mt-4 leading-8">{copy.privacy}</p>
+            <p className="mt-4 leading-8"><KeepChoice text={copy.privacy} /></p>
 
             <ol className="mt-8 space-y-8">
               {copy.lineSteps.map((step, index) => (
@@ -247,8 +265,8 @@ export default function TaroboLecture0131Page() {
           <dl className="mt-6 divide-y divide-sumi/15 border-y border-sumi/15">
             {faqs.filter((faq) => state !== "before" || faq.showBeforeOpen).map((faq) => (
               <div key={faq.question} className="py-5">
-                <dt className="font-bold leading-8">{faq.question}</dt>
-                <dd className="mt-2 leading-8">{faq.answer}</dd>
+                <dt className="font-bold leading-8"><KeepChoice text={faq.question} /></dt>
+                <dd className="mt-2 leading-8"><KeepChoice text={faq.answer} /></dd>
               </div>
             ))}
           </dl>
